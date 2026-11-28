@@ -605,7 +605,8 @@
   }
 
   /* ============================================================ RANKING */
-  const F = { s: "M", faixa: "B", dist: 500, uni: "__all" };
+  // oficial abre no Geral (todos os atletas); a demonstração mantém o recorte com dados fictícios
+  const F = DEMO ? { s: "M", faixa: "B", dist: 500, uni: "__all" } : { s: "T", faixa: "todas", dist: 500, uni: "__all" };
   const TOP = 5;
   // no celular o ranking é uma lista única e simples (sem pódio, barras e tabela)
   const CELULAR = matchMedia("(max-width: 640px)");
@@ -860,7 +861,10 @@
 
     pe.innerHTML = "";
     if (!lista.length) {
-      host.innerHTML = '<div class="empty"><b>Nenhum tempo nessa categoria</b>Ainda não há resultado para essa combinação. Experimente o Geral ou peça ao professor para lançar.</div>';
+      const geral = F.s === "T" && F.faixa === "todas" && F.uni === "__all";
+      host.innerHTML = geral
+        ? '<div class="empty"><b>Nenhum tempo lançado ainda</b>Assim que o professor lançar o primeiro tempo, ele aparece aqui.</div>'
+        : '<div class="empty"><b>Nenhum tempo nessa categoria</b>Ainda não há resultado para essa combinação. Experimente o Geral ou peça ao professor para lançar.</div>';
       return;
     }
     if (!vis.length && !q) { host.innerHTML = ""; return; } // só os 3 do pódio

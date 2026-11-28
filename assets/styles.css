@@ -764,7 +764,7 @@ tbody tr.top td.pos{color:var(--ink);font-weight:700}
 .gate.is-ok .gate__lock{background:var(--accent);color:var(--on-accent);transform:rotate(-8deg) scale(1.08)}
 .gate h2{font-size:1.5rem;font-weight:900;font-stretch:112%;text-transform:uppercase}
 .gate .card__hint{margin:6px 0 0}
-.profsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 6px;text-align:left}
+.profsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 6px;text-align:left}
 .profopt{
   --u:var(--muted);
   display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;cursor:pointer;text-align:left;
@@ -1084,8 +1084,12 @@ body{-webkit-tap-highlight-color:transparent}
   .gate{padding:22px 16px 18px;border-radius:20px}
   .gate__lock{width:54px;height:54px;border-radius:16px;margin-bottom:12px}
   .gate h2{font-size:1.25rem}
-  .profsel{margin-top:16px}
-  .profopt{padding:8px}
+  /* celular: um professor por linha, nome inteiro e letra maior (quem usa é gente de toda idade) */
+  .profsel{margin-top:16px;grid-template-columns:minmax(0,1fr)}
+  .profopt{padding:10px 12px;min-height:52px}
+  .profopt .avatar{width:34px;height:34px;font-size:.75rem}
+  .profopt b{font-size:.9375rem}
+  .profopt small{font-size:.75rem}
   .dots{margin:18px 0 16px}
   .key{height:54px;border-radius:13px}
   .dash__head{display:grid;grid-template-columns:44px minmax(0,1fr);padding:14px;gap:12px}
