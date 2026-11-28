@@ -1814,7 +1814,9 @@
 
   function lerRota() {
     const p = location.hash.replace(/^#\/?/, "").split("/");
-    return { r: ROTAS.indexOf(p[0]) >= 0 ? p[0] : "ranking", param: p[1] ? decodeURIComponent(p[1]) : null };
+    // Escopo é material de venda: só existe na demonstração
+    const ok = ROTAS.indexOf(p[0]) >= 0 && (DEMO || p[0] !== "escopo");
+    return { r: ok ? p[0] : "ranking", param: p[1] ? decodeURIComponent(p[1]) : null };
   }
   function moverIndicador(instant) {
     const a = $('.nav a[aria-current="page"]'), ind = $("#nav-ind");
@@ -1992,4 +1994,7 @@
     document.addEventListener("visibilitychange", conferir);
   }
   ligarApp();
+
+  // gancho dos testes automáticos (pasta tests/): só existe quando o próprio teste pede, antes de abrir a página
+  if (window.__SRG_TESTE__) window.__SRG_TESTE__.fn = { esc, slug, fmt, split, watts, distLbl, normal, iniciais, primeiro, parseTempo, faixaDe, rotuloCategoria, idadeDe, curto, FAIXAS, DEMO };
 })();

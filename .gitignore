@@ -3,3 +3,6 @@
 __pycache__/
 /mobile.html
 /comparacao/
+node_modules/
+tests/.resultados/
+tests/relatorio.json

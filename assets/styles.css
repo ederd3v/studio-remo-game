@@ -1027,7 +1027,7 @@ body{-webkit-tap-highlight-color:transparent}
   .topbar__in{height:56px;gap:12px}
   .brand__mark{width:40px;height:30px}
   .brand__logo{height:31px}
-  .themebtn{width:34px;height:34px}
+  .themebtn{width:44px;height:44px}
 
   .phead{padding:22px 0 16px}
   .phead h1{font-size:1.875rem;margin:10px 0 8px}
@@ -1557,6 +1557,8 @@ h1,h2,h3{letter-spacing:.01em}
 @media(max-width:640px){.tvbtn{display:none}} /* TV é para o telão; no celular não precisa */
 
 body.modo-tv{padding-bottom:0;overflow:hidden}
+/* a margem de cima do telão não pode "vazar" para fora (empurrava tudo 18 px e cortava a assinatura embaixo) */
+body.modo-tv,body.modo-tv main{display:flow-root}
 body.modo-tv .topbar,body.modo-tv .tabbar,body.modo-tv .foot,body.modo-tv .skip{display:none}
 .view--tv.is-active{display:flex}
 .view--tv{
