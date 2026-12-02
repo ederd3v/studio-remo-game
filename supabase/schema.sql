@@ -73,7 +73,8 @@ alter table public.tempos      enable row level security;
 -- sem nenhuma policy: anon e authenticated não leem nem gravam as tabelas direto
 
 insert into public.unidades (sigla, nome, ordem) values
-  ('ITJ', 'Itajaí', 1), ('NAV', 'Navegantes', 2), ('JOI', 'Joinville', 3), ('BC', 'Balneário Camboriú', 4)
+  ('ITJ', 'Itajaí', 1), ('NAV', 'Navegantes', 2), ('JOI', 'Joinville', 3), ('BC', 'Balneário Camboriú', 4),
+  ('FLN', 'Florianópolis', 5)
 on conflict (sigla) do nothing;
 
 -- "Lucas Boabaid" → "Lucas B." (o nome completo não sai do banco para o público)

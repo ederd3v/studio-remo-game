@@ -98,7 +98,14 @@ test.describe("Textos e segurança", () => {
     expect(await f("iniciais", "Prof. Maurício Lenzi")).toBe("ML");
     expect(await f("iniciais", "Professor Itajaí")).toBe("PI");
     expect(await f("iniciais", "Ana")).toBe("A");
-    expect(await f("curto", "Maurício Lenzi da Silva")).toBe("Maurício Lenzi");
+    expect(await f("curto", "Maurício Lenzi da Silva")).toBe("Maurício Silva");
+    expect(await f("curto", "Jhonatan da Silva")).toBe("Jhonatan Silva");
+    expect(await f("curto", "James Renato Pereira Júnior")).toBe("James Pereira Júnior");
+    expect(await f("curto", "Daniel Berton")).toBe("Daniel Berton");
+    expect(await f("curto", "Maurício")).toBe("Maurício");
+    expect(await f("curto", "Prof. Maurício Lenzi")).toBe("Prof. Maurício"); // demonstração
+    expect(await f("iniciais", "James Renato Pereira Júnior")).toBe("JP");
+    expect(await f("iniciais", "Jhonatan da Silva")).toBe("JS");
     expect(await f("primeiro", "Lucas B.")).toBe("Lucas");
   });
 });

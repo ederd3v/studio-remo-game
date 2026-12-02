@@ -133,3 +133,12 @@ test("tocar no atleta abre o perfil dele", async ({ page, semear }) => {
   await page.locator('.view[data-view="ranking"] a[href^="#/progresso/"]', { hasText: "Pedro" }).first().click();
   await expect(page.locator('.view.is-active[data-view="progresso"]')).toContainText(/Pedro\s*H\./);
 });
+
+test("filtro de unidade oferece Florianópolis", async ({ page, semear }, info) => {
+  await semear();
+  await abrir(page, "ranking");
+  await filtro(page, info, '[data-mf-u="Florianópolis"]');
+  await fecharFiltros(page, info);
+  await expect(page.locator("#rk-info")).toContainText("Florianópolis");
+  await semRolagemLateral(page);
+});

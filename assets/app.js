@@ -41,7 +41,8 @@
   const dataCurta = (d) => dd(d.getDate()) + "/" + dd(d.getMonth() + 1) + "/" + String(d.getFullYear()).slice(-2);
   const hora = (d) => dd(d.getHours()) + ":" + dd(d.getMinutes());
   const quando = (d) => (d >= HOJE ? "hoje " + hora(d) : dd(d.getDate()) + "/" + dd(d.getMonth() + 1) + " " + hora(d));
-  const iniciais = (n) => { const p = n.replace(/^Prof\.ª?\s/, "").split(" "); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); };
+  const SUFIXO = /^(j[uú]nior|filho|neto|sobrinho)$/i; // "James Pereira Júnior": o Júnior não vira inicial
+  const iniciais = (n) => { const p = n.replace(/^Prof\.ª?\s/, "").trim().split(/\s+/).filter((x, i) => i === 0 || !SUFIXO.test(x)); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); };
   const primeiro = (n) => n.split(" ")[0];
   function parseTempo(str) {
     str = String(str).trim().replace(",", ".");
@@ -97,12 +98,21 @@
     { nome: "Navegantes", sigla: "NAV", cor: "var(--u-nav)", prof: "Prof.ª Daniela Hoepers" },
     { nome: "Joinville", sigla: "JOI", cor: "var(--u-joi)", prof: "Prof. Rogério Zanella" },
     { nome: "Balneário Camboriú", sigla: "BC", cor: "var(--u-bc)", prof: "Prof.ª Bianca Tomio" },
+    { nome: "Florianópolis", sigla: "FLN", cor: "var(--u-fln)", prof: "Prof. Rafael Meurer" },
   ];
   const UMAP = {}; UNIDADES.forEach((u) => (UMAP[u.nome] = u));
   const SIGLA = {}; UNIDADES.forEach((u) => (SIGLA[u.sigla] = u.nome)); // o banco guarda a sigla
   // professores que aparecem na entrada da Área do professor (no banco: só os ativos)
   let PROFS = DEMO ? UNIDADES.map((u, i) => ({ id: i, nome: u.prof, u: u.nome })) : [];
-  const curto = (p) => p.split(" ").slice(0, 2).join(" ");
+  // nome do professor em pouco espaço: primeiro nome + último sobrenome ("Jhonatan da Silva" → "Jhonatan Silva",
+  // "James Renato Pereira Júnior" → "James Pereira Júnior"); os nomes da demonstração ("Prof. Fulano …") ficam como eram
+  const curto = (p) => {
+    const w = String(p).trim().split(/\s+/);
+    if (/^Prof/.test(w[0]) || w.length <= 2) return w.slice(0, 2).join(" ");
+    let k = w.length - 1;
+    const suf = SUFIXO.test(w[k]) && k > 1 ? " " + w[k--] : "";
+    return w[0] + " " + w[k] + suf;
+  };
 
   // categorias por idade: de 5 em 5 anos, cada uma com a sua letra — A (15–19), B (20–24) … L (70+)
   const FAIXAS = [];
@@ -417,7 +427,7 @@
      Uma imagem no formato do story (1080×1920), no padrão das peças do cliente: fundo preto,
      moldura verde, GAME rachado, nome, tempo e assinatura Studio Remo. Abre numa prévia com
      "Compartilhar" (WhatsApp, Instagram… pelo próprio celular) e "Baixar imagem". */
-  const COR_UNI = { "var(--u-itj)": "#32D94B", "var(--u-nav)": "#5EF2A0", "var(--u-joi)": "#C8FF7A", "var(--u-bc)": "#12A63A" };
+  const COR_UNI = { "var(--u-itj)": "#32D94B", "var(--u-nav)": "#5EF2A0", "var(--u-joi)": "#C8FF7A", "var(--u-bc)": "#12A63A", "var(--u-fln)": "#00D9C0" };
   const MARCA_REMADOR = [["M2 17h7M1 24h5M3 31h6", 2.1, 0.5], ["M25 31.5 L50 23.6", 2.6], ["M8 41 Q32 45.5 58 37", 3.1],
     ["M26 35 L35 34 L42 37", 3.6], ["M26 35 L21 25", 4.4], ["M21 25 L33 29", 3.1]];
   function remador(ctx, x, y, k, cor) {
@@ -1282,7 +1292,7 @@
       '<p class="card__hint">' + (DEMO ? "Demonstração: qualquer PIN de 4 dígitos entra." : PROFS.length ? "Escolha o seu nome e digite o seu PIN." : "Nenhum professor cadastrado ainda.") + "</p>" +
       '<div class="profsel" role="radiogroup" aria-label="Professor">' +
       PROFS.map((p, i) => { const u = UMAP[p.u]; return '<button type="button" class="profopt" role="radio" aria-checked="' + (i === profSel) + '" data-p="' + i + '" style="--u:' + u.cor + '">' +
-        '<span class="avatar" style="--u:' + u.cor + '">' + iniciais(p.nome) + "</span><span><b>" + esc(curto(p.nome)) + "</b><small>" + esc(u.nome) + "</small></span></button>"; }).join("") +
+        '<span class="avatar" style="--u:' + u.cor + '">' + iniciais(p.nome) + "</span><span><b>" + esc(DEMO ? curto(p.nome) : p.nome) + "</b><small>" + esc(u.nome) + "</small></span></button>"; }).join("") +
       "</div>" +
       '<div class="dots" id="dots" role="img" aria-label="0 de 4 dígitos"><i></i><i></i><i></i><i></i></div>' +
       '<div class="keypad" id="keypad">' +
