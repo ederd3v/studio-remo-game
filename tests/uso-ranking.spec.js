@@ -134,11 +134,13 @@ test("tocar no atleta abre o perfil dele", async ({ page, semear }) => {
   await expect(page.locator('.view.is-active[data-view="progresso"]')).toContainText(/Pedro\s*H\./);
 });
 
-test("filtro de unidade oferece Florianópolis", async ({ page, semear }, info) => {
+test("filtro de unidade mostra só Itajaí, Navegantes e Balneário Camboriú", async ({ page, semear }, info) => {
   await semear();
   await abrir(page, "ranking");
-  await filtro(page, info, '[data-mf-u="Florianópolis"]');
+  const nomes = await page.locator("#mf-uni button").allTextContents();
+  expect(nomes).toEqual(["Todas as unidades", "Itajaí", "Navegantes", "Balneário Camboriú"]);
+  await filtro(page, info, '[data-mf-u="Navegantes"]');
   await fecharFiltros(page, info);
-  await expect(page.locator("#rk-info")).toContainText("Florianópolis");
+  await expect(page.locator("#rk-info")).toContainText("Navegantes");
   await semRolagemLateral(page);
 });

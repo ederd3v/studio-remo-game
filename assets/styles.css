@@ -16,7 +16,7 @@
    REGRA DE COR:
    · verde  = marca e seleção. Contorno verde em cartões, botões e filtros.
    · branco = RECORDE (e o texto principal). Reservado para o que é recorde.
-   · unidade = um tom de verde + a SIGLA (ITJ, NAV, JOI, BC) — a sigla é quem diferencia.
+   · unidade = um tom de verde + a SIGLA (ITJ, NAV, BC) — a sigla é quem diferencia.
    · posição no ranking = número + tamanho, nunca cor.
    ============================================================ */
 @property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -55,9 +55,7 @@
   /* unidades: tons de verde (a sigla diferencia) */
   --u-itj:#32D94B;   /* Itajaí — matriz, verde da marca */
   --u-nav:#5EF2A0;   /* Navegantes — verde-menta */
-  --u-joi:#C8FF7A;   /* Joinville — verde-claro */
   --u-bc:#12A63A;    /* Balneário Camboriú — verde-escuro */
-  --u-fln:#00D9C0;   /* Florianópolis — verde-água */
 
   --r-sm:6px; --r-md:10px; --r-lg:16px; --r-xl:22px;
   --step--1:.75rem; --step-0:.9375rem; --step-1:1.125rem;
@@ -74,7 +72,7 @@
   --water:#DCEAE8; --water-2:#CADEDB;
   --danger:#C9472A; --danger-wash:rgba(201,71,42,.1);
   --spot:rgba(78,155,30,.08); --on-accent:#FFFFFF;
-  --u-itj:#4E9B1E; --u-nav:#0E8C80; --u-joi:#4257C4; --u-bc:#C43A62; --u-fln:#A86A00;
+  --u-itj:#4E9B1E; --u-nav:#0E8C80; --u-bc:#C43A62;
   --shadow:0 1px 0 rgba(255,255,255,.6), 0 10px 28px -20px rgba(13,24,21,.45);
   --shadow-lg:0 1px 0 rgba(255,255,255,.6), 0 26px 50px -30px rgba(13,24,21,.5);
   --grain-op:.035;

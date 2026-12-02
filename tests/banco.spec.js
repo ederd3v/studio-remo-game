@@ -245,13 +245,10 @@ test.describe("Tirar tempo lançado errado e registro", () => {
 });
 
 test.describe("Unidades", () => {
-  test("as 5 unidades existem e Florianópolis (FLN) recebe atleta e tempo", async () => {
+  test("só Itajaí, Navegantes e Balneário Camboriú; Joinville e Florianópolis são recusadas", async () => {
     const tk = await sessaoCom();
-    const r = await atleta(tk, "Marina Floriani", "F", "1995-04-02", "FLN");
-    expect(r.ok, r.erro).toBe(true);
-    expect((await lancar(tk, r.dados.id, 500, 118.4)).ok).toBe(true);
-    const d = await publico();
-    expect(d.atletas.find((a) => a.id === r.dados.id)).toMatchObject({ n: "Marina F.", u: "FLN" });
-    for (const u of ["ITJ", "NAV", "JOI", "BC", "FLN"]) expect((await atleta(tk, "Teste " + u, "M", "1990-01-01", u)).ok, u).toBe(true);
+    for (const u of ["ITJ", "NAV", "BC"]) expect((await atleta(tk, "Teste " + u, "M", "1990-01-01", u)).ok, u).toBe(true);
+    for (const u of ["JOI", "FLN"]) expect((await atleta(tk, "Outro " + u, "M", "1990-01-01", u)).ok, u).toBe(false);
+    expect((await publico()).atletas.map((a) => a.u).sort()).toEqual(["BC", "ITJ", "NAV"]);
   });
 });

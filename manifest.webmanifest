@@ -1,7 +1,7 @@
 {
   "name": "Studio Remo Game",
   "short_name": "Remo Game",
-  "description": "Ranking de remo indoor do Studio Remo Game — Itajaí, Navegantes, Joinville, Balneário Camboriú e Florianópolis.",
+  "description": "Ranking de remo indoor do Studio Remo Game — Itajaí, Navegantes e Balneário Camboriú.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./#/ranking",

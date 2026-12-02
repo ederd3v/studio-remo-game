@@ -1,7 +1,7 @@
 # Studio Remo Game
 
-Ranking de remo indoor da rede Studio Remo, com unidades em Itajaí (matriz), Navegantes, Joinville,
-Balneário Camboriú e Florianópolis. Os professores lançam os tempos do ergômetro (500m, 1.000m e Best time),
+Ranking de remo indoor da rede Studio Remo, com unidades em Itajaí (matriz), Navegantes e
+Balneário Camboriú. Os professores lançam os tempos do ergômetro (500m, 1.000m e Best time),
 e o ranking, o progresso de cada atleta e o telão da academia se atualizam sozinhos.
 
 - No ar: https://ederd3v.github.io/studio-remo-game/ (GitHub Pages, publica a branch `main`)
@@ -82,7 +82,7 @@ real**: as chamadas ao Supabase são desviadas para o banco de teste. Último re
 ## Padrão visual (obrigatório)
 
 Fundo preto, verdes `#00FC27` e `#32D94B`, moldura em todas as páginas, títulos em Bebas Neue, o "GAME" em
-placas verdes rachadas, recorde em branco e as siglas das unidades (ITJ, NAV, JOI, BC, FLN) sempre junto da cor.
+placas verdes rachadas, recorde em branco e as siglas das unidades (ITJ, NAV, BC) sempre junto da cor.
 O público principal usa celular e nem sempre tem intimidade com tecnologia: botões grandes, poucos passos,
 nada de rolagem para o lado.
 

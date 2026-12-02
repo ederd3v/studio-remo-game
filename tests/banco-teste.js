@@ -22,7 +22,7 @@ export async function novoBanco() {
     `insert into public.professores (nome, unidade, pin_hash, ativo) values
       ('Prof. Teste Itajaí', 'ITJ', extensions.crypt($1, extensions.gen_salt('bf')), true),
       ('Prof. Teste Navegantes', 'NAV', extensions.crypt($2, extensions.gen_salt('bf')), true),
-      ('Prof. Inativo', 'JOI', extensions.crypt('0000', extensions.gen_salt('bf')), false)`,
+      ('Prof. Inativo', 'BC', extensions.crypt('0000', extensions.gen_salt('bf')), false)`,
     [PIN_TESTE, PIN_TESTE_2],
   );
   return db;

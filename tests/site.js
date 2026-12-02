@@ -8,7 +8,7 @@ export { expect, PIN_TESTE, chamar };
 // atletas de exemplo: [nome, sexo, nascimento, unidade, { 500: [tempos], 1000: [...], 1: [...] }]
 export const ELENCO = [
   ["Lucas Boabaid", "M", "2003-03-10", "ITJ", { 500: [104.2, 101.0, 98.0], 1000: [212.4] }],
-  ["Pedro Hoffmann", "M", "2004-06-01", "JOI", { 500: [99.4] }],
+  ["Pedro Hoffmann", "M", "2004-06-01", "NAV", { 500: [99.4] }],
   ["Gabriel Souza", "M", "2001-01-20", "ITJ", { 500: [101.2], 1: [95.5] }],
   ["Ana Paula Souza", "F", "2002-08-15", "NAV", { 500: [110.3], 1000: [230.1] }],
   ["Júlia Ávila", "F", "1995-11-30", "BC", { 500: [112.0] }],

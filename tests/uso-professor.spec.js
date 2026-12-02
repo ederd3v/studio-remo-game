@@ -119,7 +119,7 @@ test.describe("Cadastrar atleta", () => {
     await page.locator("#n-nome").fill("  Fernanda   Kuhn ");
     await page.locator('#n-sexo [data-s="F"]').click();
     await page.locator("#n-nasc").fill("1998-04-12");
-    await page.locator("#n-uni").selectOption("JOI");
+    await page.locator("#n-uni").selectOption("BC");
     await page.locator("#n-salvar").click();
     await expect(toast(page)).toContainText("Fernanda Kuhn cadastrado");
     await expect(page.locator("#novo")).toBeHidden();
