@@ -241,6 +241,7 @@ test.describe("Lançar tempo", () => {
     await expect(toast(page)).toContainText("Recorde da casa caiu");
     const itens = page.locator("#pf-queue .qitem");
     await expect(itens.first()).toContainText("1:36.0"); // o mais novo fica em cima
+    await expect(itens.first()).toContainText("Carlos Mendes"); // dentro da Área do professor, nome completo
     const antes = await itens.count();
     // primeiro desiste
     page.respostaDialogo = false;
@@ -250,6 +251,7 @@ test.describe("Lançar tempo", () => {
     page.respostaDialogo = true;
     await page.locator("#pf-queue [data-tirar]").first().click();
     await expect(toast(page)).toContainText("Tempo tirado do ranking");
+    expect(page.ultimoDialogo || "").toContain("Carlos Mendes");
     await expect(itens).toHaveCount(antes - 1);
     await expect(page.locator("#pf-queue")).not.toContainText("1:36.0");
     await expect(page.locator("#pf-log")).toContainText(/removeu|tirou/);

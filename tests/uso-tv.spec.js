@@ -49,6 +49,7 @@ test("tempo lançado em outro aparelho aparece sozinho no telão (até 20 s)", a
 test("Sair da TV e a tecla Esc voltam ao ranking", async ({ page, semear }) => {
   await semear();
   await abrir(page, "tv");
+  await page.mouse.move(200, 200); await page.mouse.move(240, 240); // como quem mexe o mouse: os botões aparecem
   await page.locator("#tv-sair").click();
   await expect(page.locator('.view.is-active[data-view="ranking"]')).toBeVisible();
   await abrir(page, "tv");
@@ -68,4 +69,18 @@ test("também cabe numa TV HD (1280×720)", async ({ page, semear }) => {
   const { h, tela } = await page.evaluate(() => ({ h: document.documentElement.scrollHeight, tela: innerHeight }));
   expect(h).toBeLessThanOrEqual(tela + 1);
   await semRolagemLateral(page);
+});
+
+test("os botões do telão somem parados e voltam com mouse ou toque", async ({ page, semear }) => {
+  await semear();
+  await page.clock.install();
+  await abrir(page, "tv");
+  await page.clock.runFor(3_000);
+  await expect(page.locator("body")).toHaveClass(/tv-ocioso/); // tela limpa
+  await page.mouse.move(300, 300); await page.mouse.move(320, 320);
+  await expect(page.locator("body")).not.toHaveClass(/tv-ocioso/);
+  await page.clock.runFor(3_000);
+  await expect(page.locator("body")).toHaveClass(/tv-ocioso/);
+  await page.locator("body").dispatchEvent("pointerdown"); // toque na tela
+  await expect(page.locator("body")).not.toHaveClass(/tv-ocioso/);
 });

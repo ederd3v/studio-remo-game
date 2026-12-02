@@ -1015,10 +1015,12 @@
   let pgDist = 500, pgAtleta = null;
 
   function preencherSeletorAtleta() {
+    // dois "Lucas B." na lista: a idade diferencia (o nome completo não é público)
+    const repete = {}; ATLETAS.forEach((a) => (repete[a.n] = (repete[a.n] || 0) + 1));
     $("#pg-atleta").innerHTML = UNIDADES.map((u) => {
-      const doa = ATLETAS.filter((a) => a.u === u.nome).sort((x, y) => x.n.localeCompare(y.n, "pt-BR"));
+      const doa = ATLETAS.filter((a) => a.u === u.nome).sort((x, y) => x.n.localeCompare(y.n, "pt-BR") || x.i - y.i);
       return doa.length ? '<optgroup label="' + esc(u.nome) + '">' + doa
-        .map((a) => '<option value="' + a.id + '">' + esc(a.n) + (a.me ? " (você)" : "") + "</option>").join("") + "</optgroup>" : "";
+        .map((a) => '<option value="' + a.id + '">' + esc(a.n) + (repete[a.n] > 1 ? " · " + a.i + " anos" : "") + (a.me ? " (você)" : "") + "</option>").join("") + "</optgroup>" : "";
     }).join("");
   }
   function montarSeletorAtleta() {
@@ -1064,7 +1066,7 @@
 
     html += '<div class="ptiles">' +
       // recorde e posição de cada categoria ficam em "Posição por categoria" — aqui, o que não aparece em outro lugar
-      '<div class="ptile ptile--brass"><span>Recordes pessoais</span><b data-count="' + P.prs + '" data-fmt="int">' + P.prs + "</b></div>" +
+      '<div class="ptile ptile--brass"><span>Recordes batidos</span><b data-count="' + P.prs + '" data-fmt="int">' + P.prs + "</b></div>" +
       '<div class="ptile"><span>Conquistas</span><b data-count="' + P.nConq + '" data-fmt="int">' + P.nConq + "</b><small>de " + P.conq.length + "</small></div>" +
       '<div class="ptile ptile--up"><span>Evolução total</span><b data-count="' + P.evo + '" data-fmt="menos">−' + P.evo.toFixed(1) + "s</b></div>" +
       '<div class="ptile"><span>Testes validados</span><b data-count="' + P.n + '" data-fmt="int">' + P.n + "</b></div>" +
@@ -1252,6 +1254,8 @@
      guardado só nesta aba (fechou a aba, pede o PIN de novo); o banco expira a sessão em 14 h. */
   let sessao = null, profSel = DEMO ? 1 : 0, pin = "", lDist = 500, sessaoDesde = null;
   let ATL_PROF = []; // atletas com nome completo e nascimento — só com a sessão aberta
+  // na Área do professor vale o nome completo ("Lucas Boabaid"), para não confundir dois "Lucas B."
+  const nomeProf = (id) => { const p = ATL_PROF.find((a) => a.id === id); return p ? p.nome : AMAP[id] ? AMAP[id].n : ""; };
   const CHAVE_SESSAO = DEMO ? "srg-prof" : "srg-prof-sessao";
   try {
     const s = sessionStorage.getItem(CHAVE_SESSAO);
@@ -1443,10 +1447,10 @@
       const hoje = lancadosHoje();
       box.innerHTML = !hoje.length ? '<div class="qempty"><b>Nada lançado hoje</b>Os tempos que você lançar aparecem aqui.</div>' :
         '<div class="queue">' + hoje.map((x, i) => {
-          const a = AMAP[x.a];
-          return '<div class="qitem" style="--u:' + UMAP[a.u].cor + ";--i:" + Math.min(i, 12) + '" data-id="' + x.id + '"><div><b>' + esc(a.n) + "</b><span>" + distLbl(x.dist) + " · " + esc(curto(x.prof || "")) + " · " + hora(x.d) + "</span></div>" +
+          const a = AMAP[x.a], nome = nomeProf(x.a);
+          return '<div class="qitem" style="--u:' + UMAP[a.u].cor + ";--i:" + Math.min(i, 12) + '" data-id="' + x.id + '"><div><b>' + esc(nome) + "</b><span>" + distLbl(x.dist) + " · " + esc(curto(x.prof || "")) + " · " + hora(x.d) + "</span></div>" +
             '<span class="t">' + fmt(x.t) + "</span>" +
-            '<div class="qitem__act"><button type="button" class="ibtn ibtn--no" data-tirar="' + x.bid + '" aria-label="Tirar o tempo de ' + esc(a.n) + ' do ranking" title="Tirar do ranking">' + ic("x") + "</button></div></div>";
+            '<div class="qitem__act"><button type="button" class="ibtn ibtn--no" data-tirar="' + x.bid + '" aria-label="Tirar o tempo de ' + esc(nome) + ' do ranking" title="Tirar do ranking">' + ic("x") + "</button></div></div>";
         }).join("") + "</div>";
       return;
     }
@@ -1557,7 +1561,7 @@
     x.status = "validado"; x.by = profAtual().prof;
     state.log.push({ d: new Date().toISOString(), prof: x.by, acao: "validou", a: x.a, dist: x.dist, t: x.t, rec: ev.recorde, pr: ev.pr });
     mudou();
-    if (!quieto) celebrar(ev, AMAP[x.a].n);
+    if (!quieto) celebrar(ev, nomeProf(x.a));
     return ev;
   }
 
@@ -1586,7 +1590,7 @@
     rpc("lancar_tempo", { p_token: sessao.token, p_atleta: id, p_dist: dist, p_t: t }).then((r) => {
       SEED.push({ id: "b" + r.id, bid: r.id, a: r.a, dist: r.dist, t: +r.t, d: new Date(r.d), prof: r.prof, via: "" });
       _testes = null;
-      celebrar(evl, AMAP[id].n);
+      celebrar(evl, nomeProf(id));
       $("#l-tempo").value = "";
       atualizarPreview(); renderKpis(); renderFila(); renderLog();
       $("#l-tempo").focus();
@@ -1624,7 +1628,13 @@
     pf.addEventListener("click", (ev) => {
       const t = ev.target;
       const opt = t.closest(".profopt");
-      if (opt) { profSel = +opt.dataset.p; $$(".profopt").forEach((o) => o.setAttribute("aria-checked", String(o === opt))); return; }
+      if (opt) {
+        profSel = +opt.dataset.p; $$(".profopt").forEach((o) => o.setAttribute("aria-checked", String(o === opt)));
+        // no celular o teclado fica abaixo da lista de nomes: depois de escolher, ele sobe para a vista
+        const kp = $("#keypad"), r = kp && kp.getBoundingClientRect();
+        if (r && innerWidth <= 860 && r.bottom > innerHeight - 96) kp.scrollIntoView({ block: "end", behavior: REDUZ ? "auto" : "smooth" });
+        return;
+      }
       const key = t.closest(".key");
       if (key) return teclar(key.dataset.k);
       if (t.closest("#pf-sair")) {
@@ -1640,12 +1650,12 @@
       const tirar = t.closest("[data-tirar]");
       if (tirar) {
         const bid = +tirar.dataset.tirar, x = SEED.find((y) => y.bid === bid);
-        if (!x || !confirm("Tirar " + fmt(x.t) + " (" + distLbl(x.dist) + ") de " + AMAP[x.a].n + " do ranking?\nO lançamento continua no registro.")) return;
+        if (!x || !confirm("Tirar " + fmt(x.t) + " (" + distLbl(x.dist) + ") de " + nomeProf(x.a) + " do ranking?\nO lançamento continua no registro.")) return;
         tirar.disabled = true;
         rpc("remover_tempo", { p_token: sessao.token, p_id: bid }).then(() => {
           SEED.splice(SEED.indexOf(x), 1); _testes = null;
           sumir(x.id, () => { renderFila(); renderKpis(); renderLog(); atualizarPreview(); });
-          toast("<b>Tempo tirado do ranking.</b> " + esc(AMAP[x.a].n) + " · " + fmt(x.t) + " — fica no registro.", "info");
+          toast("<b>Tempo tirado do ranking.</b> " + esc(nomeProf(x.a)) + " · " + fmt(x.t) + " — fica no registro.", "info");
           carregarDados().catch(() => {});
         }, (e) => { tirar.disabled = false; erroDoBanco(e); });
         return;
@@ -1702,7 +1712,7 @@
       state.added.push({ id: nid, a: id, dist: lDist, t, d: new Date().toISOString(), via: "Lançado pelo professor", status: "validado", by: prof });
       state.log.push({ d: new Date().toISOString(), prof, acao: "lançou", a: id, dist: lDist, t, rec: evl.recorde, pr: evl.pr });
       mudou();
-      celebrar(evl, AMAP[id].n);
+      celebrar(evl, nomeProf(id));
       $("#l-tempo").value = "";
       atualizarPreview(); renderKpis(); renderLog();
       $("#l-tempo").focus();
@@ -1797,7 +1807,8 @@
     });
     $("#tv-sair").addEventListener("click", sairTV);
     $("#tv-rodizio").addEventListener("click", () => { rodizioTV(!tvTimer); renderTV(); });
-    document.addEventListener("pointermove", () => { if (rotaAtual === "tv") acordarTV(); }, { passive: true });
+    // mexer o mouse ou tocar na tela (TV/tablet com toque) traz os botões de volta
+    ["pointermove", "pointerdown"].forEach((ev) => document.addEventListener(ev, () => { if (rotaAtual === "tv") acordarTV(); }, { passive: true }));
     window.addEventListener("resize", ajustarTV);
     document.addEventListener("fullscreenchange", () => setTimeout(ajustarTV, 60));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarTV);
@@ -1839,6 +1850,7 @@
     // entrando ou saindo do modo TV
     if (r !== "tv" && rotaAtual === "tv") { rodizioTV(false); tvCat = null; document.body.classList.remove("tv-ocioso"); }
     document.body.classList.toggle("modo-tv", r === "tv");
+    document.body.classList.toggle("na-area-prof", r === "professor"); // esconde o aviso de instalar ali
     rotaAtual = r;
     $$(".view").forEach((v) => v.classList.toggle("is-active", v.dataset.view === r));
     $$("[data-route]").forEach((a) => (a.dataset.route === r ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
@@ -1941,7 +1953,7 @@
     const av = document.createElement("div");
     av.className = "app-aviso"; av.setAttribute("role", "dialog"); av.setAttribute("aria-label", "Instalar o app");
     function mostrar() {
-      if (mostrou || !CELULAR.matches || rotaAtual === "tv") return;
+      if (mostrou || !CELULAR.matches || rotaAtual === "tv") return; // na Área do professor o CSS esconde (body.na-area-prof)
       mostrou = true;
       const como = ios ? "Toque em <b>Compartilhar</b> " + ic("share") + " e depois em <b>Adicionar à Tela de Início</b>."
         : "No menu do navegador " + ic("dots") + ", toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.";

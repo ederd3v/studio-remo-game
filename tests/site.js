@@ -32,7 +32,7 @@ export const test = base.extend({
       if (r.ok) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(r.dados ?? null) });
       return route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ code: "P0001", message: r.erro }) });
     });
-    page.on("dialog", (d) => (page.respostaDialogo === false ? d.dismiss() : d.accept()));
+    page.on("dialog", (d) => { page.ultimoDialogo = d.message(); return page.respostaDialogo === false ? d.dismiss() : d.accept(); });
     await use(page);
     expect(erros, "a página não pode ter erro no console").toEqual([]);
     if (info.status !== info.expectedStatus) info.attach("erros", { body: erros.join("\n") });

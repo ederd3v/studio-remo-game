@@ -1,8 +1,8 @@
 # 🧪 Relatório de testes automáticos — Studio Remo Game
 
-- **Gerado em:** 28/11/2026, 11:35:13 (horário de Brasília)
+- **Gerado em:** 02/12/2026, 09:38:51 (horário de Brasília)
 - **Ferramenta:** Playwright (Google Chrome de verdade) + PGlite (Postgres de teste com o mesmo `supabase/schema.sql` do site)
-- **Resultado:** **117 de 117 testes passaram** · 0 falharam · 8 arquivos
+- **Resultado:** **122 de 122 testes passaram** · 0 falharam · 8 arquivos
 - **Onde roda:** site **oficial** (não a demonstração), em celular 375×812, computador 1280×800 e TV 1920×1080
 - **Segurança dos dados:** nenhum teste encosta no banco do cliente — as chamadas ao Supabase são desviadas para o banco de teste
 - **Como gerar de novo:** `npm install` (uma vez) e `npm run test:relatorio`
@@ -11,23 +11,23 @@
 
 | Arquivo de teste | O que cobre | Testes | Resultado |
 |---|---|---|---|
-| `tests/banco.spec.js` | Banco de dados: PIN, bloqueio, sessão, cadastro, tempos, remoção e proteção das tabelas | 28 | ✅ 28/28 |
+| `tests/banco.spec.js` | Banco de dados: PIN, bloqueio, sessão, cadastro, tempos, remoção e proteção das tabelas | 29 | ✅ 29/29 |
 | `tests/unidade.spec.js` | Funções de cálculo: tempo m:ss.d, split, watts, faixas de idade, textos e segurança (XSS) | 12 | ✅ 12/12 |
 | `tests/uso-navegacao.spec.js` | Navegação: páginas, menu, tema, sem internet, acessibilidade e toque | 25 | ✅ 25/25 |
-| `tests/uso-ranking.spec.js` | Ranking: ordem, pódio, busca, filtros, categorias, recordes e card | 18 | ✅ 18/18 |
-| `tests/uso-progresso.spec.js` | Meu progresso: perfil, gráfico, 'Sou eu' e card Você | 5 | ✅ 5/5 |
+| `tests/uso-ranking.spec.js` | Ranking: ordem, pódio, busca, filtros, categorias, recordes e card | 20 | ✅ 20/20 |
+| `tests/uso-progresso.spec.js` | Meu progresso: perfil, gráfico, 'Sou eu' e card Você | 6 | ✅ 6/6 |
 | `tests/uso-professor.spec.js` | Área do professor: PIN, cadastro de atleta, lançar e tirar tempo, sessão | 20 | ✅ 20/20 |
-| `tests/uso-tv.spec.js` | Telão: top 5, troca automática, atualização sozinha, cabe na TV | 6 | ✅ 6/6 |
+| `tests/uso-tv.spec.js` | Telão: top 5, troca automática, atualização sozinha, cabe na TV | 7 | ✅ 7/7 |
 | `tests/uso-demo.spec.js` | Demonstração (?demo) continua funcionando separada do oficial | 3 | ✅ 3/3 |
 
 ## Por tamanho de tela
 
 | Onde | Testes | Resultado |
 |---|---|---|
-| Node/Chrome | 40 | ✅ 40/40 |
-| 📱 Celular 375×812 | 51 | ✅ 51/51 |
-| 💻 Computador 1280×800 | 20 | ✅ 20/20 |
-| 📺 TV 1920×1080 | 6 | ✅ 6/6 |
+| Node/Chrome | 41 | ✅ 41/41 |
+| 📱 Celular 375×812 | 53 | ✅ 53/53 |
+| 💻 Computador 1280×800 | 21 | ✅ 21/21 |
+| 📺 TV 1920×1080 | 7 | ✅ 7/7 |
 
 ## Todos os testes
 
@@ -63,6 +63,7 @@
 | Tirar tempo lançado errado e registro › o tempo sai do ranking, mas fica no registro com quem tirou | ✅ |
 | Tirar tempo lançado errado e registro › não dá para tirar o mesmo tempo duas vezes nem um tempo que não existe | ✅ |
 | Tirar tempo lançado errado e registro › o registro mostra os 40 mais recentes, do mais novo para o mais velho | ✅ |
+| Unidades › só Itajaí, Navegantes e Balneário Camboriú; Joinville e Florianópolis são recusadas | ✅ |
 
 ### `tests/unidade.spec.js` — Funções de cálculo: tempo m:ss.d, split, watts, faixas de idade, textos e segurança (XSS)
 
@@ -113,6 +114,7 @@
 | recordes da casa mostram o melhor tempo de cada categoria | ✅ | ✅ |
 | botão Card monta a imagem do recorde e fecha | ✅ | ✅ |
 | tocar no atleta abre o perfil dele | ✅ | ✅ |
+| filtro de unidade mostra só Itajaí, Navegantes e Balneário Camboriú | ✅ | ✅ |
 
 ### `tests/uso-progresso.spec.js` — Meu progresso: perfil, gráfico, 'Sou eu' e card Você
 
@@ -123,6 +125,7 @@
 | trocar a categoria do gráfico; categoria sem tempo fica desligada | ✅ |
 | 'Sou eu' liga o card Você no ranking e lembra depois | ✅ |
 | perfil de atleta que não existe não quebra a página | ✅ |
+| dois atletas com o mesmo nome curto: a idade diferencia na lista | ✅ |
 
 ### `tests/uso-professor.spec.js` — Área do professor: PIN, cadastro de atleta, lançar e tirar tempo, sessão
 
@@ -159,6 +162,7 @@
 | Sair da TV e a tecla Esc voltam ao ranking | ✅ |
 | telão vazio mostra aviso, sem quebrar | ✅ |
 | também cabe numa TV HD (1280×720) | ✅ |
+| os botões do telão somem parados e voltam com mouse ou toque | ✅ |
 
 ### `tests/uso-demo.spec.js` — Demonstração (?demo) continua funcionando separada do oficial
 
