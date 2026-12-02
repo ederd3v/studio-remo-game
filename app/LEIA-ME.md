@@ -83,11 +83,11 @@ Xcode é "sandbox" e da loja é "produção": se estiver trocado, a Apple respon
 
 1. App Store Connect → Apps → `+` → iOS, nome "Remo Game" (ou "Studio Remo Game"), bundle `br.com.studioremo.game`, SKU `studio-remo-game`.
 2. No Xcode: Product → **Archive** → Distribute App → App Store Connect. Cai no **TestFlight** primeiro: testar ali.
-3. Ficha da versão:
-   - Prints de iPhone 6,9" (1320×2868) — dá para tirar no simulador do iPhone 17 Pro Max: Ranking, Meu progresso com o card, Área do professor, o aviso chegando.
+3. Ficha da versão: textos, prints e respostas dos formulários prontos em [`lojas/FICHA.md`](../lojas/FICHA.md) e `lojas/prints/app-store/`. Resumo:
+   - Prints de iPhone 6,9" (1290×2796): já gerados em `lojas/prints/app-store/` (refazer com `node lojas/gerar-prints.mjs`).
    - Descrição, palavras-chave (remo, remo indoor, ergômetro, ranking, Itajaí…), categoria **Esportes**.
    - URL de suporte e **URL da política de privacidade**: `https://<domínio>/privacidade.html`.
-   - **Privacidade do app**: "Dados não vinculados a você" → Identificadores (código do aparelho, para avisos). Sem rastreamento.
+   - **Privacidade do app**: nome, condicionamento físico (tempos) e outros dados vinculados à pessoa; ID do dispositivo não vinculado (avisos). Sem rastreamento. Tabela completa na FICHA.
    - Classificação etária: questionário todo "Não" → 4+.
 4. **Notas para o revisor** (App Review Information), com o login de demonstração (ver `privado/professor-revisao-lojas.sql`, que **não** vai pro Git; rodar o bloco ABRIR antes de enviar):
 
