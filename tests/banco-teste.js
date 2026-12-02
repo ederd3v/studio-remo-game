@@ -15,7 +15,8 @@ export async function novoBanco() {
     create schema if not exists extensions;
     do $do$ begin create role anon nologin; exception when duplicate_object then null; end $do$;
     do $do$ begin create role authenticated nologin; exception when duplicate_object then null; end $do$;
-    grant usage on schema public to anon, authenticated;
+    do $do$ begin create role service_role nologin; exception when duplicate_object then null; end $do$;
+    grant usage on schema public to anon, authenticated, service_role;
   `);
   await db.exec(SCHEMA);
   await db.query(
@@ -34,6 +35,21 @@ export async function chamar(db, fn, args = {}) {
   const sql = `select public.${fn}(${nomes.map((n, i) => `${n} => $${i + 1}`).join(", ")}) as r`;
   try {
     await db.exec("set role anon");
+    const res = await db.query(sql, nomes.map((n) => args[n]));
+    return { ok: true, dados: res.rows[0].r };
+  } catch (e) {
+    return { ok: false, erro: e.message };
+  } finally {
+    await db.exec("reset role");
+  }
+}
+
+// chama como a função avisar-tempo chama (papel service_role, a chave secreta)
+export async function chamarComoServidor(db, fn, args = {}) {
+  const nomes = Object.keys(args);
+  const sql = `select public.${fn}(${nomes.map((n, i) => `${n} => $${i + 1}`).join(", ")}) as r`;
+  try {
+    await db.exec("set role service_role");
     const res = await db.query(sql, nomes.map((n) => args[n]));
     return { ok: true, dados: res.rows[0].r };
   } catch (e) {

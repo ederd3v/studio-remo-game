@@ -32,9 +32,9 @@ export default defineConfig({
     stdout: "ignore",
   },
   projects: [
-    { name: "unidade", testMatch: /(unidade|banco)\.spec\.js/ },
+    { name: "unidade", testMatch: /(unidade|banco|banco-avisos)\.spec\.js/ },
     // o telão é só para TV (decisão de 07/10): não roda no celular
-    { name: "celular", testMatch: /uso-(navegacao|ranking|progresso|professor|demo)\.spec\.js/, use: celular },
+    { name: "celular", testMatch: /uso-(navegacao|ranking|progresso|professor|demo|app)\.spec\.js/, use: celular },
     { name: "computador", testMatch: /uso-(navegacao|ranking)\.spec\.js/, use: { viewport: { width: 1280, height: 800 } } },
     { name: "tv", testMatch: /uso-tv\.spec\.js/, use: { viewport: { width: 1920, height: 1080 } } },
   ],

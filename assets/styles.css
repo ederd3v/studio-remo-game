@@ -1717,3 +1717,12 @@ html:not(.demo) .so-demo{display:none!important}
 :root[data-theme="light"] .novo input[type="date"]{color-scheme:light}
 .novo__acoes{display:flex;gap:8px;flex-wrap:wrap}
 .log__vazio p{color:var(--muted)}
+
+/* ============================================================ APP DA LOJA (Capacitor, pasta app/)
+   html.nativo = rodando dentro do app do iPhone/Android. O telão não existe no app. */
+html.nativo .tvbtn{display:none}
+.avisos-btn{display:flex;margin:0 0 10px;white-space:normal}
+.avisos-btn .ic{width:15px;height:15px;margin-right:6px;vertical-align:-2px}
+.avisos-btn[aria-pressed="true"]{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.foot__link{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.foot__link:hover{color:var(--accent)}

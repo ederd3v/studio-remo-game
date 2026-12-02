@@ -1,0 +1,27 @@
+{
+  "name": "studio-remo-game-app",
+  "private": true,
+  "description": "App da App Store (e Android opcional) do Studio Remo Game: o mesmo site, dentro do Capacitor",
+  "type": "module",
+  "scripts": {
+    "site": "node copiar-site.mjs",
+    "ios": "node copiar-site.mjs && npx cap sync ios && npx cap open ios",
+    "sync": "node copiar-site.mjs && npx cap sync",
+    "icones": "npx @capacitor/assets generate --ios --assetPath recursos --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/push-notifications": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "studio-remo-game-testes": "file:.."
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}

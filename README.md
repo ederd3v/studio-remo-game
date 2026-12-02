@@ -20,7 +20,11 @@ Não tem build nem framework: é HTML, CSS e JavaScript puro, e o banco é o Sup
 | `assets/config.js` | Endereço do Supabase e a chave **pública** (pode ficar no site) |
 | `assets/logo.js` | Desenha o logo "GAME" nas placas verdes |
 | `manifest.webmanifest`, `sw.js` | Faz o site instalar como app no celular (PWA) e abrir sem internet |
+| `privacidade.html` | Política de privacidade (LGPD), exigida pelas lojas de app |
 | `supabase/schema.sql` | O banco inteiro: tabelas, funções da API e permissões |
+| `supabase/migracoes/` | Mudanças no banco para rodar no SQL Editor (o `schema.sql` já tem tudo) |
+| `supabase/functions/avisar-tempo` | Manda a notificação "lançaram um tempo seu" para o app do iPhone |
+| `app/` | App da App Store (Capacitor): o mesmo site dentro do app. Passo a passo em [`app/LEIA-ME.md`](app/LEIA-ME.md) |
 | `tests/` | Testes automáticos (Playwright + Postgres de teste) |
 | `dev/` | Ferramentas locais: servidor, visão de celular, página do logo |
 
@@ -40,12 +44,21 @@ com os cabeçalhos `apikey: {chave}` e `Content-Type: application/json`.
 | `lancar_tempo(p_token, p_atleta, p_dist, p_t)` | Lança um tempo. `p_dist` 500, 1000 ou 1 (Best time); `p_t` em segundos |
 | `remover_tempo(p_token, p_id)` | Tira um tempo do ranking |
 | `registro(p_token)` | Histórico do que cada professor lançou e removeu |
+| `seguir_atleta(p_aparelho, p_plataforma, p_atleta)` | O app do celular passa a receber aviso de tempo novo daquele atleta (máx. 10 aparelhos por atleta) |
+| `parar_avisos(p_aparelho)` | Desliga os avisos do aparelho |
 
 Os PINs ficam no banco só como hash bcrypt. Senhas do banco, chave secreta e PINs **nunca** entram neste
 repositório (ele é público). Quem precisar deles pede ao Eder.
 
-Para fazer um app nativo (React Native, Flutter, Capacitor etc.), dá para reaproveitar o mesmo banco:
-basta chamar essas mesmas funções com a chave pública, do mesmo jeito que o `assets/app.js` faz em `rpc()`.
+`aviso_do_tempo` e `esquecer_aparelho` não ficam abertas para o site: só a função `avisar-tempo` chama, com a chave secreta.
+
+### Lojas de app
+
+- **App Store (iPhone)**: pasta `app/` (Capacitor). O `app.js` percebe que está no app (`window.Capacitor`, classe `html.nativo`)
+  e troca o compartilhar/vibrar pelos do celular, liga os avisos e esconde o aviso de instalar e o telão. Ver [`app/LEIA-ME.md`](app/LEIA-ME.md).
+- **Play Store (Android)**: TWA gerado no pwabuilder.com a partir do site publicado. Precisa de domínio próprio
+  (o `/.well-known/assetlinks.json` tem que ficar na raiz do domínio).
+- O login de demonstração para os revisores das lojas fica fora do Git (pasta `privado/`, no `.gitignore`).
 
 ### Unidades
 

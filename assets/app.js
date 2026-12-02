@@ -11,6 +11,16 @@
   const CFG = window.SRG_CONFIG && window.SRG_CONFIG.url ? window.SRG_CONFIG : null;
   const DEMO = !CFG || /[?&]demo\b/.test(location.search);
   document.documentElement.classList.toggle("demo", DEMO);
+  // dentro do app da loja (Capacitor, pasta app/): os recursos do celular vêm dos plugins nativos
+  // (compartilhar, vibrar, avisos). No navegador e no app Android (TWA), CAP fica null e nada muda.
+  const CAP = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor : null;
+  // o app carrega assets/capacitor.js (o copiar-site.mjs põe só na cópia do app), que traz o registerPlugin;
+  // só entra o plugin que o app tem de verdade (o iPhone lista os instalados em PluginHeaders)
+  const PLUG = {};
+  if (CAP && CAP.registerPlugin) ["Share", "Filesystem", "Haptics", "PushNotifications"].forEach((n) => {
+    if (CAP.isPluginAvailable ? CAP.isPluginAvailable(n) : true) PLUG[n] = CAP.registerPlugin(n);
+  });
+  document.documentElement.classList.toggle("nativo", !!CAP);
 
   /* ---------- utilidades ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
@@ -86,6 +96,7 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     share: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/>',
+    bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
     dots: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
   };
   const ic = (n, cls) => '<svg class="' + (cls || "ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + "</svg>";
@@ -561,11 +572,34 @@
     const arq = new File([blob], nome, { type: "image/png" });
     $("#cartao-img").src = cartaoUrl;
     $("#cartao-baixar").href = cartaoUrl; $("#cartao-baixar").download = nome;
-    const podeCompartilhar = !!(navigator.canShare && navigator.canShare({ files: [arq] }));
-    $("#cartao-enviar").hidden = !podeCompartilhar;
-    $("#cartao-enviar").onclick = () => navigator.share({ files: [arq], title: "Studio Remo Game",
-      text: (o.tipo === "casa" ? "Recorde da casa" : "Recorde pessoal") + " no Studio Remo Game: " + o.a.n + " · " + fmt(o.t) + " no " + distLbl(o.dist) + " 🚣" }).catch(() => {});
+    const texto = (o.tipo === "casa" ? "Recorde da casa" : "Recorde pessoal") + " no Studio Remo Game: " + o.a.n + " · " + fmt(o.t) + " no " + distLbl(o.dist) + " 🚣";
+    if (CAP && PLUG.Share && PLUG.Filesystem) {
+      // no app: o "baixar" do navegador não existe; a folha de compartilhar do celular já tem "Salvar imagem"
+      $("#cartao-baixar").hidden = true;
+      $("#cartao-enviar").hidden = false;
+      $("#cartao-enviar").onclick = () => compartilharNativo(blob, nome, texto);
+    } else {
+      const podeCompartilhar = !!(navigator.canShare && navigator.canShare({ files: [arq] }));
+      $("#cartao-enviar").hidden = !podeCompartilhar;
+      $("#cartao-enviar").onclick = () => navigator.share({ files: [arq], title: "Studio Remo Game", text: texto }).catch(() => {});
+    }
     box.classList.remove("is-carregando");
+  }
+  // app: grava a imagem na pasta temporária do app e abre a folha de compartilhar nativa (Instagram, WhatsApp, Fotos…)
+  async function compartilharNativo(blob, nome, texto) {
+    try {
+      const base64 = await new Promise((ok, falha) => {
+        const fr = new FileReader();
+        fr.onload = () => ok(String(fr.result).split(",")[1]);
+        fr.onerror = falha;
+        fr.readAsDataURL(blob);
+      });
+      const { uri } = await PLUG.Filesystem.writeFile({ path: nome, data: base64, directory: "CACHE" });
+      await PLUG.Share.share({ title: "Studio Remo Game", text: texto, files: [uri], dialogTitle: "Compartilhar o card" });
+    } catch (e) {
+      // fechar a folha sem escolher nada também cai aqui: só avisa se foi erro de verdade
+      if (!/cancel/i.test((e && e.message) || "")) toast("<b>Não deu para compartilhar.</b> Tente de novo.", "info");
+    }
   }
   function fecharCartao() {
     const box = $("#cartao");
@@ -579,7 +613,9 @@
   function confete() {
     // no celular (Android) o aparelho vibra junto; no iPhone o navegador não deixa
     // (só depois de um toque de verdade na página; antes disso o navegador bloqueia e reclama no console)
-    try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([70, 50, 140]); } catch (e) {}
+    // no app (iPhone e Android) a vibração vem do plugin nativo, que funciona nos dois
+    if (CAP && PLUG.Haptics) PLUG.Haptics.notification({ type: "SUCCESS" }).catch(() => {});
+    else try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([70, 50, 140]); } catch (e) {}
     if (REDUZ) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1048,6 +1084,7 @@
       "<h2>" + esc(a.n) + "</h2>" +
       (DEMO ? "" : '<button type="button" class="btn btn--ghost btn--sm sou-eu" data-sou-eu="' + a.id + '" aria-pressed="' + !!a.me + '">' +
         (a.me ? ic("check") + "Este sou eu" : "Sou eu — marcar neste aparelho") + "</button>") +
+      (temAvisos() && a.me ? botaoAvisos(a) : "") +
       '<div class="profile__meta">' + selo(a.u) + '<span class="dot"></span><span>' + a.i + " anos</span>" +
       (desde ? '<span class="dot"></span><span>no studio desde ' + desde + "</span>" : "") + "</div>" +
       '<div class="xp"><div class="xp__top"><b>' + P.nivelNome + "</b><span>" + P.xp.toLocaleString("pt-BR") + (P.prox ? " / " + P.prox.min.toLocaleString("pt-BR") : "") + " XP</span></div>" +
@@ -1230,10 +1267,14 @@
       if (eu) {
         const id = eu.dataset.souEu, ja = EU && EU.id === id;
         marcarEu(ja ? null : id);
+        const av = avisosSalvos();
+        if (av && av.atleta !== (ja ? null : id)) desligarAvisos(); // os avisos seguem quem está marcado como "eu"
         preencherSeletorAtleta(); renderProgresso(id);
         toast(ja ? "<b>Desmarcado.</b> Este aparelho não mostra mais o seu card." : "<b>Pronto!</b> No ranking do celular, o card “Você” mostra a sua posição.", "info");
         return;
       }
+      const aviso = ev.target.closest("[data-avisos]");
+      if (aviso) { trocarAvisos(aviso); return; }
       const mais = ev.target.closest("[data-hist]");
       if (mais) {
         const aberto = $("#pg-hist").classList.toggle("is-open");
@@ -1834,7 +1875,8 @@
   function lerRota() {
     const p = location.hash.replace(/^#\/?/, "").split("/");
     // Escopo é material de venda: só existe na demonstração
-    const ok = ROTAS.indexOf(p[0]) >= 0 && (DEMO || p[0] !== "escopo");
+    // o telão é para a TV da academia: no app do celular não tem
+    const ok = ROTAS.indexOf(p[0]) >= 0 && (DEMO || p[0] !== "escopo") && !(CAP && p[0] === "tv");
     return { r: ok ? p[0] : "ranking", param: p[1] ? decodeURIComponent(p[1]) : null };
   }
   function moverIndicador(instant) {
@@ -1938,11 +1980,91 @@
     window.addEventListener("hashchange", navegar);
   }
 
+  /* ---------- avisos no app: "lançaram um tempo seu" ----------
+     Só no app da loja e só para quem marcou "Sou eu": o aparelho passa a seguir aquele atleta
+     (seguir_atleta no banco) e, quando um professor lança um tempo dele, a função
+     supabase/functions/avisar-tempo manda a notificação. Tocar no aviso abre o progresso. */
+  const CHAVE_AVISOS = "srg-avisos";
+  const temAvisos = () => !!(CAP && PLUG.PushNotifications && !DEMO);
+  function avisosSalvos() { try { return JSON.parse(localStorage.getItem(CHAVE_AVISOS)) || null; } catch (e) { return null; } }
+  function guardarAvisos(v) { try { v ? localStorage.setItem(CHAVE_AVISOS, JSON.stringify(v)) : localStorage.removeItem(CHAVE_AVISOS); } catch (e) {} }
+  function botaoAvisos(a) {
+    const on = (avisosSalvos() || {}).atleta === a.id;
+    return '<button type="button" class="btn btn--ghost btn--sm avisos-btn" data-avisos="' + a.id + '" aria-pressed="' + on + '">' +
+      ic("bell") + (on ? "Avisos ligados" : "Avisar meus tempos novos") + "</button>";
+  }
+  // pede o código de notificação do aparelho (Apple/Google) e espera a resposta
+  function tokenDoAparelho() {
+    const PN = PLUG.PushNotifications;
+    return new Promise((ok, falha) => {
+      const ouvintes = [];
+      let feito = false;
+      const fim = (fn, v) => {
+        if (feito) return;
+        feito = true;
+        ouvintes.forEach((h) => Promise.resolve(h).then((x) => x && x.remove()).catch(() => {}));
+        fn(v);
+      };
+      ouvintes.push(PN.addListener("registration", (t) => fim(ok, t.value)));
+      ouvintes.push(PN.addListener("registrationError", (e) => fim(falha, new Error((e && e.error) || "registro"))));
+      Promise.resolve(PN.register()).catch((e) => fim(falha, e));
+      setTimeout(() => fim(falha, new Error("tempo")), 15000);
+    });
+  }
+  async function ligarAvisos(id) {
+    const PN = PLUG.PushNotifications;
+    let p = await PN.checkPermissions();
+    if (p.receive !== "granted" && p.receive !== "denied") p = await PN.requestPermissions();
+    if (p.receive !== "granted") throw new Error("permissao");
+    const token = await tokenDoAparelho();
+    await rpc("seguir_atleta", { p_aparelho: token, p_plataforma: CAP.getPlatform(), p_atleta: id });
+    guardarAvisos({ atleta: id, token });
+  }
+  async function desligarAvisos() {
+    const s = avisosSalvos();
+    guardarAvisos(null);
+    if (s && s.token) await rpc("parar_avisos", { p_aparelho: s.token }).catch(() => {});
+  }
+  async function trocarAvisos(btn) {
+    const id = btn.dataset.avisos, on = (avisosSalvos() || {}).atleta === id;
+    btn.disabled = true;
+    try {
+      if (on) { await desligarAvisos(); toast("<b>Avisos desligados.</b>", "info"); }
+      else { await ligarAvisos(id); toast("<b>Pronto!</b> Quando o professor lançar um tempo seu, o celular avisa.", "info"); }
+    } catch (e) {
+      toast(e && e.message === "permissao"
+        ? "<b>As notificações estão bloqueadas.</b> Libere em Ajustes → Remo Game → Notificações."
+        : "<b>Não deu para ligar os avisos.</b> Confira a internet e tente de novo.", "info");
+    }
+    if (rotaAtual === "progresso") renderProgresso(pgAtleta);
+  }
+  function ligarAvisosNoApp() {
+    if (!temAvisos()) return;
+    const PN = PLUG.PushNotifications;
+    PN.addListener("pushNotificationActionPerformed", (acao) => {
+      const id = acao && acao.notification && acao.notification.data && acao.notification.data.atleta;
+      if (id) location.hash = "#/progresso/" + id;
+    });
+    // a cada abertura: se tiraram a permissão nos Ajustes, para de seguir; se o código do aparelho mudou, atualiza
+    const s = avisosSalvos();
+    if (!s) return;
+    PN.checkPermissions().then((p) => {
+      if (p.receive !== "granted") return desligarAvisos();
+      return tokenDoAparelho().then((token) =>
+        rpc("seguir_atleta", { p_aparelho: token, p_plataforma: CAP.getPlatform(), p_atleta: s.atleta }).then(() => {
+          guardarAvisos({ atleta: s.atleta, token });
+          if (token !== s.token) return rpc("parar_avisos", { p_aparelho: s.token });
+        }));
+    }).catch(() => {});
+  }
+
   /* ---------- app no celular ----------
      sw.js guarda o site para abrir rápido (e sem internet); no celular, um aviso convida a instalar.
      Android/Chrome: o botão abre a instalação do próprio navegador. iPhone: mostra o caminho
      (Compartilhar → Adicionar à Tela de Início). Quem fecha o aviso não vê de novo por 30 dias. */
   function ligarApp() {
+    // app da loja: os arquivos já estão dentro do app (sem service worker) e não tem o que "instalar"
+    if (CAP) { document.documentElement.classList.add("is-app"); ligarAvisosNoApp(); return; }
     if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
     const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (instalado) { document.documentElement.classList.add("is-app"); return; }
