@@ -57,11 +57,11 @@ test.describe("Entrar com PIN", () => {
 
   test("o PIN é do professor escolhido (PIN de outro não entra)", async ({ page }) => {
     await abrir(page, "professor");
-    await page.locator(".profopt", { hasText: "Navegantes" }).click();
+    await page.locator(".profopt", { hasText: "Itajaí 2" }).click();
     await digitarPin(page, PIN_TESTE); // é o PIN do de Itajaí
     await expect(msgPin(page)).toContainText("PIN errado");
     await digitarPin(page, "1357");
-    await expect(page.locator(".dash__who")).toContainText("Prof. Teste Navegantes");
+    await expect(page.locator(".dash__who")).toContainText("Prof. Teste Itajaí 2");
   });
 
   test("teclado físico também digita o PIN", async ({ page }) => {
@@ -119,7 +119,9 @@ test.describe("Cadastrar atleta", () => {
     await page.locator("#n-nome").fill("  Fernanda   Kuhn ");
     await page.locator('#n-sexo [data-s="F"]').click();
     await page.locator("#n-nasc").fill("1998-04-12");
-    await page.locator("#n-uni").selectOption("BC");
+    // uma unidade só: o campo Unidade fica escondido e já vem com Itajaí
+    await expect(page.locator("#n-uni")).toBeHidden();
+    await expect(page.locator("#n-uni")).toHaveValue("ITJ");
     await page.locator("#n-salvar").click();
     await expect(toast(page)).toContainText("Fernanda Kuhn cadastrado");
     await expect(page.locator("#novo")).toBeHidden();

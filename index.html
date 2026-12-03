@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Studio Remo Game · Ranking</title>
-<meta name="description" content="Ranking de remo indoor do Studio Remo Game — Itajaí, Navegantes e Balneário Camboriú.">
+<meta name="description" content="Ranking de remo indoor do Studio Remo Game — Itajaí/SC.">
 <meta name="theme-color" content="#000000">
 <!-- app no celular: ícone na tela inicial, abre em tela cheia (manifest + sw.js) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -80,7 +80,7 @@
       <div class="wrap hero__in">
         <p class="eyebrow rise">Remo indoor · Santa Catarina</p>
         <h1 id="h-ranking" class="rise" style="--d:1">O ranking da <em>casa</em>,<br> raia por raia.</h1>
-        <p class="hero__sub rise" style="--d:2">Todo tempo lançado no ergômetro entra na disputa. Escolha o sexo, a idade, a categoria e a unidade — ou toque em Geral — e veja onde você está.</p>
+        <p class="hero__sub rise" style="--d:2">Todo tempo lançado no ergômetro entra na disputa. Escolha o sexo, a idade e a categoria — ou toque em Geral — e veja onde você está.</p>
 
         <!-- filtros a um toque (celular e desktop): sexo e categoria com pílula
              deslizante, idade e unidade em botões. No desktop viram um painel com
@@ -89,7 +89,7 @@
           <!-- Geral: zera sexo e idade e mantém só a unidade e a categoria (500m, 1.000m ou best time) -->
           <button type="button" class="geral" id="mf-geral" aria-pressed="false">
             <span class="geral__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.8.2 4.5 2.1 4.5 5"/></svg></span>
-            <span class="geral__txt"><b>Geral</b><small id="mf-geral-sub">Homens e mulheres, todas as idades · todas as unidades</small></span>
+            <span class="geral__txt"><b>Geral</b><small id="mf-geral-sub">Homens e mulheres, todas as idades</small></span>
             <span class="geral__chk" aria-hidden="true"></span>
           </button>
           <div class="mf__grp mf__grp--cat">
@@ -221,7 +221,7 @@
       <div class="phead">
         <p class="eyebrow rise">Escopo do projeto</p>
         <h1 id="h-esc" class="rise" style="--d:1">Duas frentes de <em>gamificação</em>,<br> um placar só.</h1>
-        <p class="rise" style="--d:2">O Studio Remo Game transforma o teste no ergômetro em disputa: de um lado, o ranking da casa; do outro, a evolução de cada atleta. Aqui está o que a plataforma entrega e como ela roda no dia a dia das unidades.</p>
+        <p class="rise" style="--d:2">O Studio Remo Game transforma o teste no ergômetro em disputa: de um lado, o ranking da casa; do outro, a evolução de cada atleta. Aqui está o que a plataforma entrega e como ela roda no dia a dia da academia.</p>
       </div>
 
       <div class="fronts">
@@ -229,13 +229,13 @@
           <span class="front__n" aria-hidden="true">01</span>
           <p class="eyebrow">Frente 1 · Competição</p>
           <h3>O ranking da casa</h3>
-          <p>Todo tempo validado entra numa classificação pública — por sexo, faixa etária, categoria e unidade.</p>
+          <p>Todo tempo validado entra numa classificação pública — por sexo, faixa etária e categoria.</p>
           <ul class="checks">
             <li>Pódio com o top 5 (no celular, os 3 primeiros em degraus) e tabela de todos os atletas, com busca pelo nome</li>
             <li>Botão Geral: homens e mulheres de todas as idades numa classificação só</li>
-            <li>Ranking por unidade: Itajaí, Navegantes e Balneário Camboriú</li>
+            <li>Ranking da sede de Itajaí, pronto para receber novas unidades quando abrirem</li>
             <li>Recorde da casa em destaque, com aviso quando cai</li>
-            <li>Modo telão para as TVs das unidades, trocando de categoria sozinho</li>
+            <li>Modo telão para a TV da academia, trocando de categoria sozinho</li>
           </ul>
           <a class="front__go" href="#/ranking">Abrir o ranking <span aria-hidden="true">→</span></a>
         </article>
@@ -275,7 +275,7 @@
           <div class="step" style="--i:2">
             <span class="step__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V13h6v8M9 21V8h6v13M15 21v-6h6v6M2 21h20"/></svg></span>
             <b>Sistema classifica</b>
-            <p>Sexo, faixa etária, categoria e unidade — na hora, sem planilha.</p>
+            <p>Sexo, faixa etária e categoria — na hora, sem planilha.</p>
           </div>
           <div class="step step--rec" style="--i:3">
             <span class="step__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
@@ -294,7 +294,7 @@
           <div class="rule reveal" style="--i:2"><span class="eyebrow">Categorias</span><div class="pills"><span>500m</span><span>1.000m</span><span>Best time</span></div></div>
           <div class="rule reveal" style="--i:3"><span class="eyebrow">Validação</span><p>Só professor lança ou valida, com PIN. Cada lançamento guarda quem, quando e de qual tablet.</p></div>
           <div class="rule reveal" style="--i:4"><span class="eyebrow">Desempate</span><p>Tempo igual? Fica à frente quem marcou primeiro.</p></div>
-          <div class="rule reveal" style="--i:5"><span class="eyebrow">Geral</span><p>Um toque mostra todo mundo junto — homens e mulheres, todas as idades — na unidade escolhida ou em todas.</p></div>
+          <div class="rule reveal" style="--i:5"><span class="eyebrow">Geral</span><p>Um toque mostra todo mundo junto — homens e mulheres, todas as idades — numa classificação só.</p></div>
         </div>
       </div>
 
@@ -307,7 +307,7 @@
             <h3>Ranking e professor</h3>
             <ul class="checks checks--sm">
               <li>Ranking completo com filtros e o botão Geral</li>
-              <li>Modo telão para as TVs das unidades</li>
+              <li>Modo telão para a TV da academia</li>
               <li>Área do professor com PIN e fila de validação</li>
               <li>Registro de lançamentos (auditoria)</li>
               <li>Celular (instala como app), tablet e computador</li>

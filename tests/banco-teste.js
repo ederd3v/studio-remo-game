@@ -21,8 +21,8 @@ export async function novoBanco() {
   await db.query(
     `insert into public.professores (nome, unidade, pin_hash, ativo) values
       ('Prof. Teste Itajaí', 'ITJ', extensions.crypt($1, extensions.gen_salt('bf')), true),
-      ('Prof. Teste Navegantes', 'NAV', extensions.crypt($2, extensions.gen_salt('bf')), true),
-      ('Prof. Inativo', 'BC', extensions.crypt('0000', extensions.gen_salt('bf')), false)`,
+      ('Prof. Teste Itajaí 2', 'ITJ', extensions.crypt($2, extensions.gen_salt('bf')), true),
+      ('Prof. Inativo', 'ITJ', extensions.crypt('0000', extensions.gen_salt('bf')), false)`,
     [PIN_TESTE, PIN_TESTE_2],
   );
   return db;
