@@ -823,6 +823,7 @@ tbody tr.top td.pos{color:var(--ink);font-weight:700}
 
 .launch{display:flex;flex-direction:column;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px}
+.field[hidden]{display:none}
 .input{
   width:100%;background:var(--ground);border:1px solid var(--line);border-radius:var(--r-md);
   padding:11px 13px;color:var(--ink);font-family:"IBM Plex Sans",sans-serif;font-size:.9375rem;
