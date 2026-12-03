@@ -101,6 +101,8 @@
   const VARIAS_UNIDADES = UNIDADES.length > 1;
   const UMAP = {}; UNIDADES.forEach((u) => (UMAP[u.nome] = u));
   const SIGLA = {}; UNIDADES.forEach((u) => (SIGLA[u.sigla] = u.nome)); // o banco guarda a sigla
+  // com uma unidade só, quem ainda estiver no banco com sigla antiga (NAV, BC…) conta como Itajaí
+  const uniDe = (sig) => SIGLA[sig] || (VARIAS_UNIDADES ? sig : UNIDADES[0].nome);
   // professores que aparecem na entrada da Área do professor (no banco: só os ativos)
   let PROFS = DEMO ? UNIDADES.map((u, i) => ({ id: i, nome: u.prof, u: u.nome })) : [];
   // nome do professor em pouco espaço: primeiro nome + último sobrenome ("Jhonatan da Silva" → "Jhonatan Silva",
@@ -293,10 +295,11 @@
   function aplicarDados(d) {
     ATLETAS.length = 0;
     Object.keys(AMAP).forEach((k) => delete AMAP[k]);
-    (d.atletas || []).forEach((x) => { const a = { id: x.id, n: x.n, s: x.s, i: x.i, u: SIGLA[x.u] || x.u }; if (UMAP[a.u]) { ATLETAS.push(a); AMAP[a.id] = a; } });
+    (d.atletas || []).forEach((x) => { const a = { id: x.id, n: x.n, s: x.s, i: x.i, u: uniDe(x.u) }; if (UMAP[a.u]) { ATLETAS.push(a); AMAP[a.id] = a; } });
     SEED.length = 0;
     (d.tempos || []).forEach((t) => { if (AMAP[t.a]) SEED.push({ id: "b" + t.id, bid: t.id, a: t.a, dist: t.dist, t: +t.t, d: new Date(t.d), prof: t.prof, via: "" }); });
-    PROFS = (d.professores || []).map((p) => ({ id: p.id, nome: p.nome, u: SIGLA[p.u] || p.u })).filter((p) => UMAP[p.u]);
+    PROFS = (d.professores || []).map((p) => ({ id: p.id, nome: p.nome, u: uniDe(p.u) })).filter((p) => UMAP[p.u])
+      .sort((x, y) => UNIDADES.indexOf(UMAP[x.u]) - UNIDADES.indexOf(UMAP[y.u]) || x.nome.localeCompare(y.nome, "pt-BR"));
     let eu = null;
     try { eu = localStorage.getItem(CHAVE_EU); } catch (e) {}
     EU = (eu && AMAP[eu]) || null;
@@ -1359,12 +1362,12 @@
   // { prof, nome (da unidade), cor } — o mesmo formato nas duas versões
   const profAtual = () => {
     if (DEMO) return UNIDADES[sessao];
-    const u = UMAP[SIGLA[sessao.u]] || UNIDADES[0];
+    const u = UMAP[uniDe(sessao.u)] || UNIDADES[0];
     return { prof: sessao.nome, nome: u.nome, cor: u.cor, sigla: u.sigla };
   };
   const idadeDe = (nasc) => { const n = new Date(nasc + "T12:00:00"), h = new Date(); let i = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) i--; return i; };
   function opcoesAtletas(u, escolhido) {
-    const lista = DEMO ? ATLETAS.map((a) => ({ id: a.id, nome: a.n, i: a.i, u: a.u })) : ATL_PROF.map((a) => ({ id: a.id, nome: a.nome, i: idadeDe(a.nasc), u: SIGLA[a.u] }));
+    const lista = DEMO ? ATLETAS.map((a) => ({ id: a.id, nome: a.n, i: a.i, u: a.u })) : ATL_PROF.map((a) => ({ id: a.id, nome: a.nome, i: idadeDe(a.nasc), u: uniDe(a.u) }));
     return '<option value="">Escolha o atleta…</option>' + (DEMO ? "" : '<option value="__novo">＋ Cadastrar atleta novo</option>') +
       UNIDADES.slice().sort((x, y) => (x.nome === u.nome ? -1 : y.nome === u.nome ? 1 : 0)).map((un) => {
         const doa = lista.filter((a) => a.u === un.nome).sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR"));
@@ -1611,7 +1614,7 @@
     try {
       const r = await rpc("cadastrar_atleta", { p_token: sessao.token, p_nome: nome, p_sexo: sx.dataset.s, p_nasc: nasc, p_unidade: uni });
       ATL_PROF.push({ id: r.id, nome: r.nome, nasc: r.nasc, s: r.s, u: r.u });
-      const a = { id: r.id, n: r.n, s: r.s, i: r.i, u: SIGLA[r.u] };
+      const a = { id: r.id, n: r.n, s: r.s, i: r.i, u: uniDe(r.u) };
       ATLETAS.push(a); AMAP[a.id] = a; _testes = null;
       $("#l-atleta").innerHTML = opcoesAtletas(profAtual(), r.id);
       $("#novo").hidden = true;
