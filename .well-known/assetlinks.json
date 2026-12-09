@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "br.com.studioremo.game",
+        "sha256_cert_fingerprints": ["9A:BD:5C:6D:94:00:1B:48:DF:3E:20:03:B0:A6:31:B4:4F:99:E6:34:47:AA:71:0A:03:DF:D2:AA:C4:C2:DB:C8"]
+      }
+    }]

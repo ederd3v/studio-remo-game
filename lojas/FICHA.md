@@ -32,7 +32,7 @@ Dados da empresa conferidos na Receita em 09/12/2026.
 **Palavras-chave** (App Store, até 100, separadas por vírgula, sem espaço):
 `remo,remo indoor,ergômetro,rowing,ranking,academia,treino,recorde,Itajaí,Santa Catarina`
 
-**Descrição** (as duas lojas, até 4000):
+**Descrição** (App Store, até 4000):
 
 ```
 O Studio Remo Game é o ranking oficial de remo indoor do Studio Remo, em Itajaí (SC).
@@ -52,6 +52,33 @@ MEU PROGRESSO
 
 AVISOS
 Marque "Sou eu" no seu perfil e ligue os avisos: quando o professor lançar um tempo seu, o celular avisa — e comemora quando for recorde pessoal.
+
+CARD DE RECORDE
+Bateu recorde? Gere o card e compartilhe no story do Instagram ou no status do WhatsApp.
+
+ÁREA DO PROFESSOR
+Os professores entram com o próprio PIN para cadastrar atletas e lançar os tempos. Só entra no ranking o que o professor assina.
+
+Sem cadastro para o atleta: é só abrir e procurar o seu nome. No ranking público aparece só o primeiro nome e a inicial do sobrenome.
+```
+
+**Descrição** (Play Store, até 4000): a mesma, sem o bloco AVISOS, porque o app Android é o site em TWA e não tem notificação.
+
+```
+O Studio Remo Game é o ranking oficial de remo indoor do Studio Remo, em Itajaí (SC).
+
+A cada teste no remo ergômetro, o professor lança o seu tempo e o ranking se atualiza na hora: no seu celular e no telão da academia.
+
+RANKING
+• 500m, 1.000m e Best time
+• Separado por sexo e faixa etária, ou no geral
+• Pódio, recorde da casa e quanto falta para passar o próximo
+
+MEU PROGRESSO
+• Nível e XP que sobem a cada teste e a cada recorde
+• Conquistas para desbloquear
+• Gráfico com a sua evolução ao longo dos meses
+• Histórico de todos os seus testes
 
 CARD DE RECORDE
 Bateu recorde? Gere o card e compartilhe no story do Instagram ou no status do WhatsApp.
@@ -117,6 +144,8 @@ Demo coach login: Professor tab > "Prof. Demonstração" > PIN ____ . Please log
 (O app Android é o site em TWA e não tem avisos, então não coleta ID do dispositivo.)
 
 **Apps de saúde** (declaração): marcar **Atividade física e condicionamento** — o app registra tempos de treino; não é app médico.
+
+**Pacote Android**: `privado/android/Studio Remo Game.aab` (TWA gerado no PWABuilder em 09/12/2026, versão 1.0.0, código 1). A chave de upload e as senhas estão na mesma pasta, fora do Git. Ativar o *Play App Signing* no primeiro upload e depois copiar a impressão SHA-256 da "chave de assinatura do app" (Configuração → Integridade do app) para `.well-known/assetlinks.json`, junto da que já está lá. Sem isso o app abre com barra de endereço.
 
 **Imagens**: ícone `prints/play-store/icone-512.png`, destaque `prints/play-store/destaque-1024x500.png`, prints de celular `prints/play-store/1..5`.
 
