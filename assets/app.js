@@ -104,13 +104,16 @@
 
   /* ---------- configuração (o cliente edita isto) ----------
      Cada unidade tem SIGLA (para quem não distingue cor) + COR (para bater o olho). */
+  // desde 03/12/2026 só Itajaí (a única sede oficial). Com uma unidade só, o site esconde o filtro e a escolha
+  // de unidade; para voltar a ter mais, é só acrescentar aqui (e no banco: tabela unidades).
   const UNIDADES = [
     { nome: "Itajaí", sigla: "ITJ", cor: "var(--u-itj)", prof: "Prof. Maurício Lenzi" },
-    { nome: "Navegantes", sigla: "NAV", cor: "var(--u-nav)", prof: "Prof.ª Daniela Hoepers" },
-    { nome: "Balneário Camboriú", sigla: "BC", cor: "var(--u-bc)", prof: "Prof.ª Bianca Tomio" },
   ];
+  const VARIAS_UNIDADES = UNIDADES.length > 1;
   const UMAP = {}; UNIDADES.forEach((u) => (UMAP[u.nome] = u));
   const SIGLA = {}; UNIDADES.forEach((u) => (SIGLA[u.sigla] = u.nome)); // o banco guarda a sigla
+  // com uma unidade só, quem ainda estiver no banco com sigla antiga (NAV, BC…) conta como Itajaí
+  const uniDe = (sig) => SIGLA[sig] || (VARIAS_UNIDADES ? sig : UNIDADES[0].nome);
   // professores que aparecem na entrada da Área do professor (no banco: só os ativos)
   let PROFS = DEMO ? UNIDADES.map((u, i) => ({ id: i, nome: u.prof, u: u.nome })) : [];
   // nome do professor em pouco espaço: primeiro nome + último sobrenome ("Jhonatan da Silva" → "Jhonatan Silva",
@@ -152,64 +155,64 @@
   /* ---------- atletas da demonstração (b = melhor tempo de 500m em segundos) ---------- */
   const ATLETAS_DEMO = [
     { n: "Lucas Boabaid", s: "M", i: 22, u: "Itajaí", b: 98.0 },
-    { n: "Pedro Hoffmann", s: "M", i: 21, u: "Navegantes", b: 99.4 },
+    { n: "Pedro Hoffmann", s: "M", i: 21, u: "Itajaí", b: 99.4 },
     { n: "Gabriel Sviatopolk", s: "M", i: 24, u: "Itajaí", b: 101.2 },
-    { n: "Vinícius Amorim", s: "M", i: 20, u: "Balneário Camboriú", b: 103.7 },
-    { n: "Murilo Fischer", s: "M", i: 23, u: "Navegantes", b: 104.9 },
+    { n: "Vinícius Amorim", s: "M", i: 20, u: "Itajaí", b: 103.7 },
+    { n: "Murilo Fischer", s: "M", i: 23, u: "Itajaí", b: 104.9 },
     { n: "Otávio Zimmer", s: "M", i: 22, u: "Itajaí", b: 106.3 },
     { n: "Enzo Cardoso", s: "M", i: 24, u: "Itajaí", b: 108.1 },
-    { n: "Bruno Tavares", s: "M", i: 21, u: "Navegantes", b: 109.8 },
-    { n: "Léo Marcondes", s: "M", i: 23, u: "Balneário Camboriú", b: 111.5 },
-    { n: "Thiago Bertoldi", s: "M", i: 22, u: "Navegantes", b: null }, // chegou agora: o primeiro tempo está na fila
-    { n: "Eder Rodrigues", s: "M", i: 25, u: "Navegantes", b: 100.0, me: true },
+    { n: "Bruno Tavares", s: "M", i: 21, u: "Itajaí", b: 109.8 },
+    { n: "Léo Marcondes", s: "M", i: 23, u: "Itajaí", b: 111.5 },
+    { n: "Thiago Bertoldi", s: "M", i: 22, u: "Itajaí", b: null }, // chegou agora: o primeiro tempo está na fila
+    { n: "Eder Rodrigues", s: "M", i: 25, u: "Itajaí", b: 100.0, me: true },
     { n: "Rafael Meurer", s: "M", i: 27, u: "Itajaí", b: 97.6 },
-    { n: "Diego Sansão", s: "M", i: 29, u: "Navegantes", b: 99.1 },
+    { n: "Diego Sansão", s: "M", i: 29, u: "Itajaí", b: 99.1 },
     { n: "André Baumgarten", s: "M", i: 26, u: "Itajaí", b: 102.8 },
-    { n: "Fábio Lentz", s: "M", i: 28, u: "Balneário Camboriú", b: 105.4 },
-    { n: "Henrique Volz", s: "M", i: 27, u: "Navegantes", b: 107.9 },
+    { n: "Fábio Lentz", s: "M", i: 28, u: "Itajaí", b: 105.4 },
+    { n: "Henrique Volz", s: "M", i: 27, u: "Itajaí", b: 107.9 },
     { n: "Marcelo Deschamps", s: "M", i: 34, u: "Itajaí", b: 99.8 },
-    { n: "Rodrigo Kremer", s: "M", i: 37, u: "Navegantes", b: 103.2 },
+    { n: "Rodrigo Kremer", s: "M", i: 37, u: "Itajaí", b: 103.2 },
     { n: "Sandro Bianchini", s: "M", i: 31, u: "Itajaí", b: 106.9 },
-    { n: "Tiago Abreu", s: "M", i: 35, u: "Balneário Camboriú", b: 108.6 },
+    { n: "Tiago Abreu", s: "M", i: 35, u: "Itajaí", b: 108.6 },
     { n: "Paulo Nienkötter", s: "M", i: 38, u: "Itajaí", b: 110.4 },
     { n: "Alexandre Poffo", s: "M", i: 44, u: "Itajaí", b: 104.6 },
-    { n: "Cláudio Wippel", s: "M", i: 47, u: "Navegantes", b: 109.3 },
-    { n: "Gilmar Réus", s: "M", i: 41, u: "Navegantes", b: 112.0 },
-    { n: "Osmar Delfes", s: "M", i: 46, u: "Balneário Camboriú", b: 115.7 },
+    { n: "Cláudio Wippel", s: "M", i: 47, u: "Itajaí", b: 109.3 },
+    { n: "Gilmar Réus", s: "M", i: 41, u: "Itajaí", b: 112.0 },
+    { n: "Osmar Delfes", s: "M", i: 46, u: "Itajaí", b: 115.7 },
     { n: "Jorge Tzachel", s: "M", i: 53, u: "Itajaí", b: 112.7 },
-    { n: "Nelson Fronza", s: "M", i: 58, u: "Navegantes", b: 118.4 },
+    { n: "Nelson Fronza", s: "M", i: 58, u: "Itajaí", b: 118.4 },
     { n: "Ivo Bittencourt", s: "M", i: 61, u: "Itajaí", b: 124.1 },
     { n: "Marina Kuhnen", s: "F", i: 23, u: "Itajaí", b: 112.4 },
-    { n: "Isabela Recife", s: "F", i: 21, u: "Navegantes", b: 114.8 },
+    { n: "Isabela Recife", s: "F", i: 21, u: "Itajaí", b: 114.8 },
     { n: "Camila Boabaid", s: "F", i: 24, u: "Itajaí", b: 116.1 },
-    { n: "Larissa Steil", s: "F", i: 20, u: "Navegantes", b: 119.5 },
-    { n: "Bruna Cavalcanti", s: "F", i: 22, u: "Balneário Camboriú", b: 121.0 },
+    { n: "Larissa Steil", s: "F", i: 20, u: "Itajaí", b: 119.5 },
+    { n: "Bruna Cavalcanti", s: "F", i: 22, u: "Itajaí", b: 121.0 },
     { n: "Manuela Petry", s: "F", i: 24, u: "Itajaí", b: 123.4 },
-    { n: "Sofia Menegotto", s: "F", i: 21, u: "Navegantes", b: 125.9 },
+    { n: "Sofia Menegotto", s: "F", i: 21, u: "Itajaí", b: 125.9 },
     { n: "Juliana Mafra", s: "F", i: 26, u: "Itajaí", b: 113.9 },
-    { n: "Ana Beatriz Klein", s: "F", i: 28, u: "Navegantes", b: 117.2 },
-    { n: "Letícia Bornhausen", s: "F", i: 27, u: "Balneário Camboriú", b: 120.8 },
+    { n: "Ana Beatriz Klein", s: "F", i: 28, u: "Itajaí", b: 117.2 },
+    { n: "Letícia Bornhausen", s: "F", i: 27, u: "Itajaí", b: 120.8 },
     { n: "Patrícia Sell", s: "F", i: 33, u: "Itajaí", b: 115.6 },
-    { n: "Renata Voigt", s: "F", i: 36, u: "Navegantes", b: 120.3 },
+    { n: "Renata Voigt", s: "F", i: 36, u: "Itajaí", b: 120.3 },
     { n: "Cristiane Hulse", s: "F", i: 31, u: "Itajaí", b: 122.7 },
     { n: "Silvana Duarte", s: "F", i: 42, u: "Itajaí", b: 123.8 },
-    { n: "Márcia Feldmann", s: "F", i: 45, u: "Navegantes", b: 127.5 },
-    { n: "Vera Lúcia Amaral", s: "F", i: 55, u: "Navegantes", b: 131.2 },
+    { n: "Márcia Feldmann", s: "F", i: 45, u: "Itajaí", b: 127.5 },
+    { n: "Vera Lúcia Amaral", s: "F", i: 55, u: "Itajaí", b: 131.2 },
     { n: "Kauã Schmitt", s: "M", i: 17, u: "Itajaí", b: 104.5 },
     { n: "Arthur Wolff", s: "M", i: 16, u: "Itajaí", b: 108.2 },
-    { n: "Davi Moretti", s: "M", i: 19, u: "Navegantes", b: 101.9 },
+    { n: "Davi Moretti", s: "M", i: 19, u: "Itajaí", b: 101.9 },
     { n: "Helena Zanatta", s: "F", i: 18, u: "Itajaí", b: 117.8 },
-    { n: "Lara Probst", s: "F", i: 16, u: "Balneário Camboriú", b: 121.6 },
-    { n: "Fernanda Coelho", s: "F", i: 38, u: "Balneário Camboriú", b: 119.2 },
-    { n: "Daniela Rauen", s: "F", i: 43, u: "Balneário Camboriú", b: 124.0 },
-    { n: "Adriana Pamplona", s: "F", i: 47, u: "Navegantes", b: 125.1 },
-    { n: "Ricardo Hermes", s: "M", i: 52, u: "Balneário Camboriú", b: 114.9 },
+    { n: "Lara Probst", s: "F", i: 16, u: "Itajaí", b: 121.6 },
+    { n: "Fernanda Coelho", s: "F", i: 38, u: "Itajaí", b: 119.2 },
+    { n: "Daniela Rauen", s: "F", i: 43, u: "Itajaí", b: 124.0 },
+    { n: "Adriana Pamplona", s: "F", i: 47, u: "Itajaí", b: 125.1 },
+    { n: "Ricardo Hermes", s: "M", i: 52, u: "Itajaí", b: 114.9 },
     { n: "Rosana Tomelin", s: "F", i: 51, u: "Itajaí", b: 129.0 },
     { n: "Luiz Carlos Neves", s: "M", i: 57, u: "Itajaí", b: 116.2 },
     { n: "Valdir Schroeder", s: "M", i: 63, u: "Itajaí", b: 121.3 },
-    { n: "Lourdes Bauer", s: "F", i: 62, u: "Navegantes", b: 136.4 },
-    { n: "Edson Krieger", s: "M", i: 67, u: "Balneário Camboriú", b: 126.8 },
-    { n: "Teresinha Moser", s: "F", i: 66, u: "Navegantes", b: 140.2 },
+    { n: "Lourdes Bauer", s: "F", i: 62, u: "Itajaí", b: 136.4 },
+    { n: "Edson Krieger", s: "M", i: 67, u: "Itajaí", b: 126.8 },
+    { n: "Teresinha Moser", s: "F", i: 66, u: "Itajaí", b: 140.2 },
     { n: "Arno Pfiffer", s: "M", i: 72, u: "Itajaí", b: 131.5 },
     { n: "Hélio Buss", s: "M", i: 75, u: "Itajaí", b: 135.9 },
     { n: "Irene Koch", s: "F", i: 71, u: "Itajaí", b: 146.3 },
@@ -271,8 +274,8 @@
       v: 2, n: 0, log: [],
       added: [
         { id: "p1", a: "marina-kuhnen", dist: 500, t: 113.0, d: ago(24), via: "Tablet · Itajaí", status: "pendente" },
-        { id: "p2", a: "thiago-bertoldi", dist: 1000, t: 204.6, d: ago(57), via: "Tablet · Navegantes", status: "pendente" },
-        { id: "p3", a: "larissa-steil", dist: 1000, t: 249.6, d: ago(101), via: "Tablet · Navegantes", status: "pendente" },
+        { id: "p2", a: "thiago-bertoldi", dist: 1000, t: 204.6, d: ago(57), via: "Tablet · Itajaí", status: "pendente" },
+        { id: "p3", a: "larissa-steil", dist: 1000, t: 249.6, d: ago(101), via: "Tablet · Itajaí", status: "pendente" },
       ],
     };
   }
@@ -303,10 +306,11 @@
   function aplicarDados(d) {
     ATLETAS.length = 0;
     Object.keys(AMAP).forEach((k) => delete AMAP[k]);
-    (d.atletas || []).forEach((x) => { const a = { id: x.id, n: x.n, s: x.s, i: x.i, u: SIGLA[x.u] || x.u }; if (UMAP[a.u]) { ATLETAS.push(a); AMAP[a.id] = a; } });
+    (d.atletas || []).forEach((x) => { const a = { id: x.id, n: x.n, s: x.s, i: x.i, u: uniDe(x.u) }; if (UMAP[a.u]) { ATLETAS.push(a); AMAP[a.id] = a; } });
     SEED.length = 0;
     (d.tempos || []).forEach((t) => { if (AMAP[t.a]) SEED.push({ id: "b" + t.id, bid: t.id, a: t.a, dist: t.dist, t: +t.t, d: new Date(t.d), prof: t.prof, via: "" }); });
-    PROFS = (d.professores || []).map((p) => ({ id: p.id, nome: p.nome, u: SIGLA[p.u] || p.u })).filter((p) => UMAP[p.u]);
+    PROFS = (d.professores || []).map((p) => ({ id: p.id, nome: p.nome, u: uniDe(p.u) })).filter((p) => UMAP[p.u])
+      .sort((x, y) => UNIDADES.indexOf(UMAP[x.u]) - UNIDADES.indexOf(UMAP[y.u]) || x.nome.localeCompare(y.nome, "pt-BR"));
     let eu = null;
     try { eu = localStorage.getItem(CHAVE_EU); } catch (e) {}
     EU = (eu && AMAP[eu]) || null;
@@ -436,7 +440,7 @@
      Uma imagem no formato do story (1080×1920), no padrão das peças do cliente: fundo preto,
      moldura verde, GAME rachado, nome, tempo e assinatura Studio Remo. Abre numa prévia com
      "Compartilhar" (WhatsApp, Instagram… pelo próprio celular) e "Baixar imagem". */
-  const COR_UNI = { "var(--u-itj)": "#32D94B", "var(--u-nav)": "#5EF2A0", "var(--u-bc)": "#12A63A" };
+  const COR_UNI = { "var(--u-itj)": "#32D94B" };
   const MARCA_REMADOR = [["M2 17h7M1 24h5M3 31h6", 2.1, 0.5], ["M25 31.5 L50 23.6", 2.6], ["M8 41 Q32 45.5 58 37", 3.1],
     ["M26 35 L35 34 L42 37", 3.6], ["M26 35 L21 25", 4.4], ["M21 25 L33 29", 3.1]];
   function remador(ctx, x, y, k, cor) {
@@ -747,6 +751,7 @@
     // a letra da categoria sempre à vista; "anos" só no celular — no desktop o título "Faixa etária" já diz
     $("#mf-faixa").innerHTML = '<button type="button" class="chip-btn" data-mf-f="todas"><span>Todas<span class="chip-anos"> as idades</span></span></button>' + FAIXAS.map((f) =>
       '<button type="button" class="chip-btn" data-mf-f="' + f.id + '"><b class="chip-cat">' + f.letra + "</b><span>" + f.idade + '<span class="chip-anos"> anos</span></span></button>').join("");
+    $(".mf__grp--uni").hidden = !VARIAS_UNIDADES; // uma unidade só: não há o que escolher
     $("#mf-uni").innerHTML = '<button type="button" class="chip-btn" data-mf-u="__all">Todas as unidades</button>' +
       UNIDADES.map((u) => '<button type="button" class="chip-btn" data-mf-u="' + esc(u.nome) + '" style="--u:' + u.cor + '"><i></i>' + esc(u.nome) + "</button>").join("");
     $("#mf").addEventListener("click", (e) => {
@@ -828,7 +833,7 @@
     $("#mf-resumo-itens").innerHTML = (geral ? ["<b>Geral</b>"] : ["<b>" + (SEXO_CURTO[F.s] || SEXOS[F.s]) + "</b>", fx.letra ? '<span class="resumo__cat">' + fx.letra + "</span>" + fx.idade : "Todas as idades"])
       .concat([distLbl(F.dist)], uni ? ['<i style="--u:' + uni.cor + '"></i>' + uni.sigla] : []) // unidade só aparece quando há uma escolhida
       .map((p) => '<span class="resumo__item">' + p + "</span>").join("");
-    $("#mf-geral-sub").textContent = "Homens e mulheres, todas as idades · " + (F.uni === "__all" ? "todas as unidades" : F.uni);
+    $("#mf-geral-sub").textContent = "Homens e mulheres, todas as idades" + (VARIAS_UNIDADES ? " · " + (F.uni === "__all" ? "todas as unidades" : F.uni) : "");
     trazerParaVista($("#mf-faixa"), $('#mf-faixa [aria-pressed="true"]'));
     trazerParaVista($("#mf-uni"), $('#mf-uni [aria-pressed="true"]'));
     // a pílula verde desliza até o botão escolhido
@@ -913,7 +918,7 @@
     }
     if (!vis.length && !q) { host.innerHTML = ""; return; } // só os 3 do pódio
     if (!vis.length) {
-      host.innerHTML = '<div class="empty"><b>Ninguém com “' + esc(rkBusca.trim()) + '” aqui</b>A busca olha só esta categoria. Para procurar em todos os atletas, use o Geral com todas as unidades.</div>';
+      host.innerHTML = '<div class="empty"><b>Ninguém com “' + esc(rkBusca.trim()) + '” aqui</b>A busca olha só esta categoria. Para procurar em todos os atletas, use o Geral' + (VARIAS_UNIDADES ? " com todas as unidades" : "") + ".</div>";
       return;
     }
     if (CELULAR.matches) host.innerHTML = listaSimples(vis, categoria, lider);
@@ -1398,12 +1403,12 @@
   // { prof, nome (da unidade), cor } — o mesmo formato nas duas versões
   const profAtual = () => {
     if (DEMO) return UNIDADES[sessao];
-    const u = UMAP[SIGLA[sessao.u]] || UNIDADES[0];
+    const u = UMAP[uniDe(sessao.u)] || UNIDADES[0];
     return { prof: sessao.nome, nome: u.nome, cor: u.cor, sigla: u.sigla };
   };
   const idadeDe = (nasc) => { const n = new Date(nasc + "T12:00:00"), h = new Date(); let i = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) i--; return i; };
   function opcoesAtletas(u, escolhido) {
-    const lista = DEMO ? ATLETAS.map((a) => ({ id: a.id, nome: a.n, i: a.i, u: a.u })) : ATL_PROF.map((a) => ({ id: a.id, nome: a.nome, i: idadeDe(a.nasc), u: SIGLA[a.u] }));
+    const lista = DEMO ? ATLETAS.map((a) => ({ id: a.id, nome: a.n, i: a.i, u: a.u })) : ATL_PROF.map((a) => ({ id: a.id, nome: a.nome, i: idadeDe(a.nasc), u: uniDe(a.u) }));
     return '<option value="">Escolha o atleta…</option>' + (DEMO ? "" : '<option value="__novo">＋ Cadastrar atleta novo</option>') +
       UNIDADES.slice().sort((x, y) => (x.nome === u.nome ? -1 : y.nome === u.nome ? 1 : 0)).map((un) => {
         const doa = lista.filter((a) => a.u === un.nome).sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR"));
@@ -1416,7 +1421,7 @@
       '<div class="field"><label class="eyebrow" for="n-nome">Nome completo</label><input class="input" id="n-nome" autocomplete="off" placeholder="Nome e sobrenome" maxlength="80"></div>' +
       '<div class="field"><span class="eyebrow">Sexo</span><div class="seg" id="n-sexo" role="group" aria-label="Sexo"><button type="button" data-s="M" aria-pressed="false">Masculino</button><button type="button" data-s="F" aria-pressed="false">Feminino</button></div></div>' +
       '<div class="field"><label class="eyebrow" for="n-nasc">Nascimento</label><input class="input" id="n-nasc" type="date" min="1920-01-01" max="' + max + '"></div>' +
-      '<div class="field"><label class="eyebrow" for="n-uni">Unidade</label><select class="input" id="n-uni">' +
+      '<div class="field"' + (VARIAS_UNIDADES ? "" : " hidden") + '><label class="eyebrow" for="n-uni">Unidade</label><select class="input" id="n-uni">' +
       UNIDADES.map((x) => '<option value="' + x.sigla + '"' + (x.nome === u.nome ? " selected" : "") + ">" + esc(x.nome) + "</option>").join("") + "</select></div>" +
       '<p class="hint">No ranking aparece só o primeiro nome e a inicial do sobrenome.</p>' +
       '<div class="novo__acoes"><button type="button" class="btn btn--sm" id="n-salvar">' + ic("plus") + 'Cadastrar</button><button type="button" class="btn btn--ghost btn--sm" id="n-cancelar">Cancelar</button></div></div>';
@@ -1650,7 +1655,7 @@
     try {
       const r = await rpc("cadastrar_atleta", { p_token: sessao.token, p_nome: nome, p_sexo: sx.dataset.s, p_nasc: nasc, p_unidade: uni });
       ATL_PROF.push({ id: r.id, nome: r.nome, nasc: r.nasc, s: r.s, u: r.u });
-      const a = { id: r.id, n: r.n, s: r.s, i: r.i, u: SIGLA[r.u] };
+      const a = { id: r.id, n: r.n, s: r.s, i: r.i, u: uniDe(r.u) };
       ATLETAS.push(a); AMAP[a.id] = a; _testes = null;
       $("#l-atleta").innerHTML = opcoesAtletas(profAtual(), r.id);
       $("#novo").hidden = true;

@@ -16,7 +16,7 @@
    REGRA DE COR:
    · verde  = marca e seleção. Contorno verde em cartões, botões e filtros.
    · branco = RECORDE (e o texto principal). Reservado para o que é recorde.
-   · unidade = um tom de verde + a SIGLA (ITJ, NAV, BC) — a sigla é quem diferencia.
+   · unidade = um tom de verde + a SIGLA (hoje só ITJ) — a sigla é quem diferencia.
    · posição no ranking = número + tamanho, nunca cor.
    ============================================================ */
 @property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -54,8 +54,8 @@
 
   /* unidades: tons de verde (a sigla diferencia) */
   --u-itj:#32D94B;   /* Itajaí — matriz, verde da marca */
-  --u-nav:#5EF2A0;   /* Navegantes — verde-menta */
-  --u-bc:#12A63A;    /* Balneário Camboriú — verde-escuro */
+  --u-nav:#5EF2A0;   /* verde-menta (era Navegantes; hoje só nos enfeites) */
+  --u-bc:#12A63A;    /* verde-escuro (era Balneário Camboriú; sobra para uma unidade nova) */
 
   --r-sm:6px; --r-md:10px; --r-lg:16px; --r-xl:22px;
   --step--1:.75rem; --step-0:.9375rem; --step-1:1.125rem;
@@ -823,6 +823,7 @@ tbody tr.top td.pos{color:var(--ink);font-weight:700}
 
 .launch{display:flex;flex-direction:column;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px}
+.field[hidden]{display:none}
 .input{
   width:100%;background:var(--ground);border:1px solid var(--line);border-radius:var(--r-md);
   padding:11px 13px;color:var(--ink);font-family:"IBM Plex Sans",sans-serif;font-size:.9375rem;
@@ -1141,6 +1142,7 @@ body{-webkit-tap-highlight-color:transparent}
 .mf__grp--cat{order:1}
 .mf__grp--dist{order:2}
 .mf__grp--faixa{order:4;grid-column:1 / -1}
+.mf__grp[hidden]{display:none!important}
 .mf__grp--uni{order:5;grid-column:1 / -1;padding-top:16px;border-top:1px solid var(--line-soft)}
 /* Geral: um toque mostra todo mundo (homens e mulheres, todas as idades) na unidade escolhida */
 .geral{

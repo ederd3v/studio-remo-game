@@ -59,7 +59,7 @@ test("busca pelo nome, sem precisar de acento", async ({ page, semear }) => {
   await expect(ranking(page)).toContainText(/Pedro\s*H\./);
 });
 
-test("filtro por sexo, faixa de idade e unidade", async ({ page, semear }, info) => {
+test("filtro por sexo e faixa de idade", async ({ page, semear }, info) => {
   await semear();
   await abrir(page, "ranking");
   await filtro(page, info, '[data-mf-s="F"]');
@@ -73,12 +73,6 @@ test("filtro por sexo, faixa de idade e unidade", async ({ page, semear }, info)
   await expect(page.locator("#rk-info")).toContainText("1 atleta · Masculino · Cat. G");
   await expect(ranking(page)).toContainText("Carlos M.");
 
-  await filtro(page, info, '[data-mf-f="todas"]');
-  await filtro(page, info, '[data-mf-u="Itajaí"]');
-  await fecharFiltros(page, info);
-  await expect(page.locator("#rk-info")).toContainText("Itajaí");
-  const nomes = (await ordem(page)).join();
-  expect(nomes).toMatch(/Lucas/); expect(nomes).toMatch(/Gabriel/); expect(nomes).not.toMatch(/Pedro|Carlos/);
   await semRolagemLateral(page);
 });
 
@@ -134,13 +128,10 @@ test("tocar no atleta abre o perfil dele", async ({ page, semear }) => {
   await expect(page.locator('.view.is-active[data-view="progresso"]')).toContainText(/Pedro\s*H\./);
 });
 
-test("filtro de unidade mostra só Itajaí, Navegantes e Balneário Camboriú", async ({ page, semear }, info) => {
+test("só Itajaí: o filtro de unidade não aparece e o Geral não fala de unidades", async ({ page, semear }) => {
   await semear();
   await abrir(page, "ranking");
-  const nomes = await page.locator("#mf-uni button").allTextContents();
-  expect(nomes).toEqual(["Todas as unidades", "Itajaí", "Navegantes", "Balneário Camboriú"]);
-  await filtro(page, info, '[data-mf-u="Navegantes"]');
-  await fecharFiltros(page, info);
-  await expect(page.locator("#rk-info")).toContainText("Navegantes");
+  await expect(page.locator(".mf__grp--uni")).toBeHidden();
+  await expect(page.locator("#mf-geral-sub")).toHaveText("Homens e mulheres, todas as idades");
   await semRolagemLateral(page);
 });

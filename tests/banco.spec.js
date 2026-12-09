@@ -16,7 +16,7 @@ const publico = async () => (await chamar(db, "dados_publicos")).dados;
 test.describe("Leitura pública (ranking, perfil e telão)", () => {
   test("lista só os professores ativos, na ordem das unidades, sem PIN", async () => {
     const d = await publico();
-    expect(d.professores.map((p) => p.nome)).toEqual(["Prof. Teste Itajaí", "Prof. Teste Navegantes"]);
+    expect(d.professores.map((p) => p.nome)).toEqual(["Prof. Teste Itajaí", "Prof. Teste Itajaí 2"]);
     expect(JSON.stringify(d)).not.toMatch(/pin|hash|\$2[aby]\$/i);
     expect(d.atletas).toEqual([]);
     expect(d.tempos).toEqual([]);
@@ -132,9 +132,9 @@ test.describe("Sessão do professor", () => {
 test.describe("Cadastrar atleta", () => {
   test("cadastra e já devolve nome curto e idade", async () => {
     const tk = await sessaoCom();
-    const r = await atleta(tk, "lucas   boabaid", "M", "2003-05-10", "NAV");
+    const r = await atleta(tk, "lucas   boabaid", "M", "2003-05-10", "ITJ");
     expect(r.ok).toBe(true);
-    expect(r.dados).toMatchObject({ nome: "lucas boabaid", s: "M", u: "NAV", n: "lucas B." });
+    expect(r.dados).toMatchObject({ nome: "lucas boabaid", s: "M", u: "ITJ", n: "lucas B." });
     expect(r.dados.i).toBeGreaterThanOrEqual(22);
     const lista = (await chamar(db, "atletas_da_sessao", { p_token: tk })).dados;
     expect(lista.map((a) => a.nome)).toEqual(["lucas boabaid"]);
@@ -220,7 +220,7 @@ test.describe("Tirar tempo lançado errado e registro", () => {
     expect((await chamar(db, "remover_tempo", { p_token: tk2, p_id: id })).ok).toBe(true);
     expect((await publico()).tempos).toHaveLength(0);
     const log = (await chamar(db, "registro", { p_token: tk })).dados;
-    expect(log.map((x) => [x.acao, x.prof])).toEqual([["removeu", "Prof. Teste Navegantes"], ["lançou", "Prof. Teste Itajaí"]]);
+    expect(log.map((x) => [x.acao, x.prof])).toEqual([["removeu", "Prof. Teste Itajaí 2"], ["lançou", "Prof. Teste Itajaí"]]);
   });
 
   test("não dá para tirar o mesmo tempo duas vezes nem um tempo que não existe", async () => {
@@ -245,10 +245,10 @@ test.describe("Tirar tempo lançado errado e registro", () => {
 });
 
 test.describe("Unidades", () => {
-  test("só Itajaí, Navegantes e Balneário Camboriú; Joinville e Florianópolis são recusadas", async () => {
+  test("só Itajaí (desde 03/12/2026); as outras unidades são recusadas", async () => {
     const tk = await sessaoCom();
-    for (const u of ["ITJ", "NAV", "BC"]) expect((await atleta(tk, "Teste " + u, "M", "1990-01-01", u)).ok, u).toBe(true);
-    for (const u of ["JOI", "FLN"]) expect((await atleta(tk, "Outro " + u, "M", "1990-01-01", u)).ok, u).toBe(false);
-    expect((await publico()).atletas.map((a) => a.u).sort()).toEqual(["BC", "ITJ", "NAV"]);
+    expect((await atleta(tk, "Teste ITJ", "M", "1990-01-01", "ITJ")).ok).toBe(true);
+    for (const u of ["NAV", "BC", "JOI", "FLN"]) expect((await atleta(tk, "Outro " + u, "M", "1990-01-01", u)).ok, u).toBe(false);
+    expect((await publico()).atletas.map((a) => a.u)).toEqual(["ITJ"]);
   });
 });
