@@ -17,7 +17,7 @@ test.beforeEach(async () => {
 
 test("seguir um atleta e trocar de atleta no mesmo aparelho (não duplica)", async () => {
   expect((await seguir(TOKEN, lucas)).ok).toBe(true);
-  const ana = (await chamar(db, "cadastrar_atleta", { p_token: tk, p_nome: "Ana Souza", p_sexo: "F", p_nasc: "1990-01-01", p_unidade: "NAV" })).dados.id;
+  const ana = (await chamar(db, "cadastrar_atleta", { p_token: tk, p_nome: "Ana Souza", p_sexo: "F", p_nasc: "1990-01-01", p_unidade: "ITJ" })).dados.id;
   expect((await seguir(TOKEN, ana)).ok).toBe(true);
   expect(await aparelhos()).toEqual([{ token: TOKEN, atleta: ana }]);
 });

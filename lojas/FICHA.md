@@ -30,18 +30,18 @@ Dados da empresa conferidos na Receita em 09/12/2026.
 `Bateu recorde no remo? O professor lança o tempo e você recebe o aviso na hora. Veja sua posição no ranking e compartilhe o card do recorde.`
 
 **Palavras-chave** (App Store, até 100, separadas por vírgula, sem espaço):
-`remo,remo indoor,ergômetro,rowing,ranking,academia,treino,recorde,Itajaí,Navegantes,Camboriú`
+`remo,remo indoor,ergômetro,rowing,ranking,academia,treino,recorde,Itajaí,Santa Catarina`
 
 **Descrição** (as duas lojas, até 4000):
 
 ```
-O Studio Remo Game é o ranking oficial de remo indoor das unidades Studio Remo em Itajaí, Navegantes e Balneário Camboriú.
+O Studio Remo Game é o ranking oficial de remo indoor do Studio Remo, em Itajaí (SC).
 
 A cada teste no remo ergômetro, o professor lança o seu tempo e o ranking se atualiza na hora: no seu celular e no telão da academia.
 
 RANKING
 • 500m, 1.000m e Best time
-• Separado por sexo, faixa etária e unidade, ou no geral
+• Separado por sexo e faixa etária, ou no geral
 • Pódio, recorde da casa e quanto falta para passar o próximo
 
 MEU PROGRESSO
@@ -82,7 +82,7 @@ Sem cadastro para o atleta: é só abrir e procurar o seu nome. No ranking públ
 - Notas (em inglês):
 
 ```
-Studio Remo Game is the official indoor rowing ranking app of the Studio Remo gyms (Itajaí, Navegantes and Balneário Camboriú, Brazil). Athletes follow the public ranking and their own progress without an account; coaches log rowing ergometer times in the restricted "Professor" tab.
+Studio Remo Game is the official indoor rowing ranking app of the Studio Remo gym (Itajaí, Brazil). Athletes follow the public ranking and their own progress without an account; coaches log rowing ergometer times in the restricted "Professor" tab.
 
 Native features:
 - Push notifications: Progresso tab > choose an athlete > "Sou eu" > "Avisar meus tempos novos". When a coach logs a new time for that athlete, the phone is notified.

@@ -16,37 +16,38 @@ const DIA = 864e5;
 /* ---------- banco de teste com um elenco fictício ---------- */
 const db = await novoBanco();
 await db.exec(`update public.professores set nome = 'Rafael Costa' where nome = 'Prof. Teste Itajaí';
-               update public.professores set nome = 'Camila Rocha' where nome = 'Prof. Teste Navegantes';`);
+               update public.professores set nome = 'Camila Rocha' where nome = 'Prof. Teste Itajaí 2';`);
 const tk = (await chamar(db, "entrar", { p_professor: 1, p_pin: PIN_TESTE })).dados.token;
-// [nome, sexo, nascimento, unidade, { dist: [tempos do mais antigo ao mais novo] }]
+// [nome, sexo, nascimento, unidade, { dist: [tempos do mais antigo ao mais novo] }, professor que lançou (1 ou 2)]
+// desde 03/12/2026 só Itajaí: todos em ITJ, metade lançada por cada professor
 const ELENCO = [
   ["Bruno Carvalho", "M", "2002-04-12", "ITJ", { 500: [104.6, 102.9, 101.8, 99.7, 98.9, 97.4, 96.8, 95.8], 1000: [218.4, 214.0, 209.6, 205.1], 1: [99.0, 96.2] }],
-  ["Mateus Fernandes", "M", "1999-09-03", "NAV", { 500: [97.0, 94.8, 93.1], 1000: [201.3, 198.0] }],
-  ["Gustavo Lima", "M", "2004-01-22", "BC", { 500: [99.5, 95.2, 94.4], 1000: [204.8] }],
+  ["Mateus Fernandes", "M", "1999-09-03", "ITJ", { 500: [97.0, 94.8, 93.1], 1000: [201.3, 198.0] }, 2],
+  ["Gustavo Lima", "M", "2004-01-22", "ITJ", { 500: [99.5, 95.2, 94.4], 1000: [204.8] }],
   ["Thiago Moreira", "M", "1995-06-30", "ITJ", { 500: [98.2, 96.0, 95.1] }],
   ["Felipe Andrade", "M", "2001-11-14", "ITJ", { 500: [103.1, 100.4, 97.9], 1: [94.0] }],
-  ["Rodrigo Pires", "M", "1988-03-08", "NAV", { 500: [101.5, 99.0], 1000: [210.2] }],
-  ["Eduardo Nunes", "M", "1979-12-01", "BC", { 500: [106.0, 103.3] }],
+  ["Rodrigo Pires", "M", "1988-03-08", "ITJ", { 500: [101.5, 99.0], 1000: [210.2] }, 2],
+  ["Eduardo Nunes", "M", "1979-12-01", "ITJ", { 500: [106.0, 103.3] }],
   ["Leonardo Prado", "M", "2006-05-19", "ITJ", { 500: [105.4, 101.9] }],
-  ["Vinícius Ramos", "M", "1992-07-25", "NAV", { 500: [102.7, 100.1], 1: [97.5] }],
+  ["Vinícius Ramos", "M", "1992-07-25", "ITJ", { 500: [102.7, 100.1], 1: [97.5] }, 2],
   ["André Teixeira", "M", "1984-02-17", "ITJ", { 500: [107.8, 104.9] }],
   ["Mariana Duarte", "F", "2000-08-09", "ITJ", { 500: [112.4, 109.8, 107.6], 1000: [232.5] }],
-  ["Larissa Monteiro", "F", "1997-10-28", "NAV", { 500: [110.1, 108.3] }],
-  ["Beatriz Campos", "F", "2003-03-15", "BC", { 500: [114.6, 111.0, 109.2] }],
+  ["Larissa Monteiro", "F", "1997-10-28", "ITJ", { 500: [110.1, 108.3] }, 2],
+  ["Beatriz Campos", "F", "2003-03-15", "ITJ", { 500: [114.6, 111.0, 109.2] }],
   ["Juliana Freitas", "F", "1990-01-04", "ITJ", { 500: [113.8, 112.1], 1000: [238.9] }],
-  ["Camila Barros", "F", "1986-05-21", "NAV", { 500: [116.0, 114.2] }],
-  ["Patrícia Gomes", "F", "1975-09-12", "BC", { 500: [119.5, 117.3] }],
+  ["Camila Barros", "F", "1986-05-21", "ITJ", { 500: [116.0, 114.2] }, 2],
+  ["Patrícia Gomes", "F", "1975-09-12", "ITJ", { 500: [119.5, 117.3] }],
   ["Fernanda Azevedo", "F", "2005-12-30", "ITJ", { 500: [115.2, 111.7] }],
 ];
 const ids = {};
-for (const [nome, s, nasc, u, tempos] of ELENCO) {
+for (const [nome, s, nasc, u, tempos, prof = 1] of ELENCO) {
   ids[nome] = (await chamar(db, "cadastrar_atleta", { p_token: tk, p_nome: nome, p_sexo: s, p_nasc: nasc, p_unidade: u })).dados.id;
   for (const [dist, lista] of Object.entries(tempos)) {
     // espalha os testes pelos últimos meses (o gráfico de evolução precisa de datas diferentes)
     for (let i = 0; i < lista.length; i++) {
       const quando = new Date(Date.now() - (lista.length - 1 - i) * 21 * DIA - (+dist % 7) * DIA);
       await db.query(`insert into public.tempos (atleta, dist, t, professor, data) values ($1, $2, $3, $4, $5)`,
-        [ids[nome], +dist, lista[i], ["ITJ", "BC"].includes(u) ? 1 : 2, quando.toISOString()]);
+        [ids[nome], +dist, lista[i], prof, quando.toISOString()]);
     }
   }
 }
@@ -99,7 +100,7 @@ async function ir(page, rota) {
 
 // as telas, na ordem da loja: [arquivo, título, subtítulo, como chegar]
 const TELAS = [
-  ["1-ranking", "O ranking do Studio Remo", "500m, 1.000m e Best time, por idade e unidade", async (p) => { await ir(p, "ranking"); }],
+  ["1-ranking", "O ranking do Studio Remo", "500m, 1.000m e Best time, por sexo e idade", async (p) => { await ir(p, "ranking"); }],
   ["2-progresso", "Sua evolução a cada treino", "Nível, XP, conquistas e recordes batidos", async (p) => { await ir(p, "progresso/" + EU); }],
   ["3-grafico", "Cada segundo conta", "O gráfico mostra o quanto você já melhorou", async (p) => {
     await ir(p, "progresso/" + EU);

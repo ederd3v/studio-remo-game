@@ -91,7 +91,7 @@ Xcode é "sandbox" e da loja é "produção": se estiver trocado, a Apple respon
    - Classificação etária: questionário todo "Não" → 4+.
 4. **Notas para o revisor** (App Review Information), com o login de demonstração (ver `privado/professor-revisao-lojas.sql`, que **não** vai pro Git; rodar o bloco ABRIR antes de enviar):
 
-> Studio Remo Game is the official ranking app of the Studio Remo indoor rowing gyms (Itajaí, Navegantes and Balneário Camboriú, Brazil). Athletes follow the public ranking and their own progress; coaches log rowing ergometer times in the restricted "Área do professor".
+> Studio Remo Game is the official ranking app of the Studio Remo indoor rowing gym (Itajaí, Brazil). Athletes follow the public ranking and their own progress; coaches log rowing ergometer times in the restricted "Área do professor".
 > Native features: push notifications when a coach logs a new time for you (Meu progresso → choose an athlete → "Sou eu" → "Avisar meus tempos novos"), native share sheet for the record card, haptic feedback on new records, offline access.
 > Demo coach login: tap "Professor" → "Prof. Demonstração" → PIN ____. Please log times for the athlete "Atleta D." (demo athlete).
 
