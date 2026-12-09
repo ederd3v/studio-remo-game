@@ -6,3 +6,6 @@ __pycache__/
 node_modules/
 tests/.resultados/
 tests/relatorio.json
+
+# credenciais e SQL com PIN (professor de revisão das lojas etc.): nunca no Git
+privado/
