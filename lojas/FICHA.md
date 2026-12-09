@@ -2,7 +2,7 @@
 
 Tudo o que a App Store Connect e o Play Console pedem, pronto para copiar e colar.
 Os prints estão em `lojas/prints/` (refazer com `node lojas/gerar-prints.mjs`, usa atletas fictícios).
-Onde está **[PREENCHER]**, falta informação da empresa do cliente.
+Dados da empresa conferidos na Receita em 09/12/2026.
 
 ## Dados gerais (as duas lojas)
 
@@ -11,9 +11,9 @@ Onde está **[PREENCHER]**, falta informação da empresa do cliente.
 | Nome do app | Studio Remo Game |
 | Pacote / Bundle ID | `br.com.studioremo.game` |
 | Categoria | Esportes (App Store: Esportes · Play: Esportes) |
-| Site | `https://studioremo.com.br` (registrando) |
+| Site | `https://studioremo.com.br` |
 | Política de privacidade | `https://studioremo.com.br/privacidade.html` |
-| E-mail de contato | [PREENCHER] |
+| E-mail de contato | contato@studioremo.com.br (redireciona pra Stéfani e pro Éder, pelo ImprovMX) |
 | Empresa (vendedor) | Studio Remo Game Promotora de Eventos Esportivos Ltda. · CNPJ 95.801.247/0001-13 |
 | Endereço | Rua Jorge Tzachel, 200, Fazenda, Itajaí/SC, CEP 88301-600 |
 | Preço | Grátis, sem compras no app, sem anúncios |
