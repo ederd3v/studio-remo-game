@@ -11,9 +11,11 @@ Onde está **[PREENCHER]**, falta informação da empresa do cliente.
 | Nome do app | Studio Remo Game |
 | Pacote / Bundle ID | `br.com.studioremo.game` |
 | Categoria | Esportes (App Store: Esportes · Play: Esportes) |
-| Site | `https://[PREENCHER: domínio]` |
-| Política de privacidade | `https://[PREENCHER: domínio]/privacidade.html` |
+| Site | `https://studioremo.com.br` (registrando) |
+| Política de privacidade | `https://studioremo.com.br/privacidade.html` |
 | E-mail de contato | [PREENCHER] |
+| Empresa (vendedor) | Studio Remo Game Promotora de Eventos Esportivos Ltda. · CNPJ 95.801.247/0001-13 |
+| Endereço | Rua Jorge Tzachel, 200, Fazenda, Itajaí/SC, CEP 88301-600 |
 | Preço | Grátis, sem compras no app, sem anúncios |
 | Idioma principal | Português (Brasil) |
 
